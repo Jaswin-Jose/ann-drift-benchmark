@@ -1,0 +1,160 @@
+{
+  "dataset": "gist1m",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "targets": {
+    "0.85": {
+      "hnsw": {
+        "qps_mean": 942.8419180047334,
+        "qps_std": 373.4239049809335,
+        "n": 5
+      },
+      "ivfpq": {
+        "qps_mean": null,
+        "qps_std": null,
+        "n": 0
+      },
+      "hybrid": {
+        "qps_mean": 572.0115447030931,
+        "qps_std": 34.94892247376045,
+        "n": 5
+      },
+      "hybrid_vs_hnsw": {
+        "qps_ratio": 0.6066887075975566,
+        "t": -2.0353169905233264,
+        "p_raw": 0.11153595653488477,
+        "mean_diff_qps": -370.83037330164024,
+        "n_pairs": 5,
+        "p_holm": 0.11153595653488477
+      }
+    },
+    "0.9": {
+      "hnsw": {
+        "qps_mean": 695.5419734888437,
+        "qps_std": 217.4124344861724,
+        "n": 5
+      },
+      "ivfpq": {
+        "qps_mean": null,
+        "qps_std": null,
+        "n": 0
+      },
+      "hybrid": {
+        "qps_mean": 387.4638531047018,
+        "qps_std": 26.67077100487993,
+        "n": 5
+      },
+      "hybrid_vs_hnsw": {
+        "qps_ratio": 0.5570675356386908,
+        "t": -2.9651100622142446,
+        "p_raw": 0.0413442564900122,
+        "mean_diff_qps": -308.0781203841419,
+        "n_pairs": 5,
+        "p_holm": 0.0826885129800244
+      }
+    },
+    "0.95": {
+      "hnsw": {
+        "qps_mean": 426.44685866315865,
+        "qps_std": 88.44587015896909,
+        "n": 5
+      },
+      "ivfpq": {
+        "qps_mean": null,
+        "qps_std": null,
+        "n": 0
+      },
+      "hybrid": {
+        "qps_mean": 198.31678136882744,
+        "qps_std": 23.79138019652813,
+        "n": 5
+      },
+      "hybrid_vs_hnsw": {
+        "qps_ratio": 0.4650445356556693,
+        "t": -4.874204949138095,
+        "p_raw": 0.008194784358333788,
+        "mean_diff_qps": -228.13007729433122,
+        "n_pairs": 5,
+        "p_holm": 0.024584353075001363
+      }
+    },
+    "0.99": {
+      "hnsw": {
+        "qps_mean": null,
+        "qps_std": null,
+        "n": 0
+      },
+      "ivfpq": {
+        "qps_mean": null,
+        "qps_std": null,
+        "n": 0
+      },
+      "hybrid": {
+        "qps_mean": null,
+        "qps_std": null,
+        "n": 0
+      }
+    }
+  },
+  "GATE1": {
+    "criterion": "hybrid within ~10% QPS of flat HNSW at equal recall@10",
+    "by_recall": {
+      "recall_0.9": {
+        "qps_ratio_hybrid_over_hnsw": 0.5570675356386908,
+        "within_10pct": false,
+        "p_holm": 0.0826885129800244
+      },
+      "recall_0.95": {
+        "qps_ratio_hybrid_over_hnsw": 0.4650445356556693,
+        "within_10pct": false,
+        "p_holm": 0.024584353075001363
+      }
+    },
+    "PASSED": false
+  },
+  "build_memory": {
+    "hnsw": {
+      "build_time_s_med": 1266.6648553549312,
+      "bytes_per_vec": 3984.258362
+    },
+    "ivfpq": {
+      "build_time_s_med": 176.0493940678425,
+      "bytes_per_vec": 44.923572
+    },
+    "hybrid": {
+      "1000": {
+        "build_time_s_med": 199.10636160103604,
+        "build_router_s_med": 157.78051312593743,
+        "build_leaves_s_med": 16.609451418044046,
+        "bytes_per_vec": 3995.808701,
+        "nlist": 1000
+      },
+      "2000": {
+        "build_time_s_med": 132.57065078709275,
+        "build_router_s_med": 89.00301384483464,
+        "build_leaves_s_med": 26.06930632190779,
+        "bytes_per_vec": 3993.820405,
+        "nlist": 500
+      },
+      "4000": {
+        "build_time_s_med": 128.88292781705968,
+        "build_router_s_med": 52.55675763892941,
+        "build_leaves_s_med": 67.58050418109633,
+        "bytes_per_vec": 3992.891473,
+        "nlist": 250
+      },
+      "8000": {
+        "build_time_s_med": 151.09572153002955,
+        "build_router_s_med": 34.307007709983736,
+        "build_leaves_s_med": 112.52050570910797,
+        "bytes_per_vec": 3992.523583,
+        "nlist": 125
+      }
+    }
+  }
+}

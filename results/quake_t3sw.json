@@ -1,0 +1,101 @@
+{
+  "arm": "QUAKE",
+  "nlist_final": 3215,
+  "b_needed_med": 176.0,
+  "floor_misses": 0,
+  "total_regen_s": 2564.5251877508126,
+  "per_query_s_at_floor": 0.022946018922934307,
+  "trajectory": [
+    {
+      "ck": 0,
+      "live": 5000000,
+      "nlist": 250,
+      "b_needed": 48,
+      "latency_ms": 40.77727882377803,
+      "recall": 0.9128,
+      "cum_regen_s": 0.0
+    },
+    {
+      "ck": 1,
+      "live": 5000000,
+      "nlist": 250,
+      "b_needed": 48,
+      "latency_ms": 46.6533065601252,
+      "recall": 0.92,
+      "cum_regen_s": 0.001014192122966051
+    },
+    {
+      "ck": 2,
+      "live": 5000000,
+      "nlist": 460,
+      "b_needed": 64,
+      "latency_ms": 31.421398849692196,
+      "recall": 0.9014,
+      "cum_regen_s": 185.0175890061073
+    },
+    {
+      "ck": 3,
+      "live": 5000000,
+      "nlist": 842,
+      "b_needed": 96,
+      "latency_ms": 24.45155460201204,
+      "recall": 0.9006,
+      "cum_regen_s": 420.3995294540655
+    },
+    {
+      "ck": 4,
+      "live": 5000000,
+      "nlist": 1409,
+      "b_needed": 160,
+      "latency_ms": 11.553160168230534,
+      "recall": 0.9118,
+      "cum_regen_s": 720.3143279959913
+    },
+    {
+      "ck": 5,
+      "live": 5000000,
+      "nlist": 1904,
+      "b_needed": 192,
+      "latency_ms": 7.2053116098977625,
+      "recall": 0.9176,
+      "cum_regen_s": 933.477951373905
+    },
+    {
+      "ck": 6,
+      "live": 5000000,
+      "nlist": 2181,
+      "b_needed": 192,
+      "latency_ms": 10.433737440034747,
+      "recall": 0.9148,
+      "cum_regen_s": 1183.7135516719427
+    },
+    {
+      "ck": 7,
+      "live": 5000000,
+      "nlist": 2362,
+      "b_needed": 192,
+      "latency_ms": 18.930957397911698,
+      "recall": 0.9068,
+      "cum_regen_s": 1552.9019913638476
+    },
+    {
+      "ck": 8,
+      "live": 5000000,
+      "nlist": 2647,
+      "b_needed": 256,
+      "latency_ms": 24.144492647610605,
+      "recall": 0.9204,
+      "cum_regen_s": 2021.507776742801
+    },
+    {
+      "ck": 9,
+      "live": 5000000,
+      "nlist": 3215,
+      "b_needed": 256,
+      "latency_ms": 13.888991130050272,
+      "recall": 0.9112,
+      "cum_regen_s": 2564.5251877508126
+    }
+  ],
+  "quake_version": "git-main"
+}

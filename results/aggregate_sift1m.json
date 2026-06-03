@@ -1,0 +1,168 @@
+{
+  "dataset": "sift1m",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "targets": {
+    "0.85": {
+      "hnsw": {
+        "qps_mean": 9408.87420270398,
+        "qps_std": 2013.2250174735973,
+        "n": 5
+      },
+      "ivfpq": {
+        "qps_mean": null,
+        "qps_std": null,
+        "n": 0
+      },
+      "hybrid": {
+        "qps_mean": 10221.721386844836,
+        "qps_std": 452.5215197327771,
+        "n": 5
+      },
+      "hybrid_vs_hnsw": {
+        "qps_ratio": 1.086391545537643,
+        "t": 0.8646666461416515,
+        "p_raw": 0.43599451461585703,
+        "mean_diff_qps": 812.8471841408551,
+        "n_pairs": 5,
+        "p_holm": 0.43599451461585703
+      }
+    },
+    "0.9": {
+      "hnsw": {
+        "qps_mean": 7713.792150867453,
+        "qps_std": 1353.1972209606824,
+        "n": 5
+      },
+      "ivfpq": {
+        "qps_mean": null,
+        "qps_std": null,
+        "n": 0
+      },
+      "hybrid": {
+        "qps_mean": 6438.920425798811,
+        "qps_std": 250.4253504940421,
+        "n": 5
+      },
+      "hybrid_vs_hnsw": {
+        "qps_ratio": 0.8347282762959493,
+        "t": -2.2006063881443083,
+        "p_raw": 0.09259005675718528,
+        "mean_diff_qps": -1274.8717250686416,
+        "n_pairs": 5,
+        "p_holm": 0.18518011351437055
+      }
+    },
+    "0.95": {
+      "hnsw": {
+        "qps_mean": 5664.436910941973,
+        "qps_std": 885.0613133419291,
+        "n": 5
+      },
+      "ivfpq": {
+        "qps_mean": null,
+        "qps_std": null,
+        "n": 0
+      },
+      "hybrid": {
+        "qps_mean": 4145.864396650941,
+        "qps_std": 151.6722967623273,
+        "n": 5
+      },
+      "hybrid_vs_hnsw": {
+        "qps_ratio": 0.7319111258247734,
+        "t": -3.6834688490347554,
+        "p_raw": 0.021139488094458852,
+        "mean_diff_qps": -1518.5725142910326,
+        "n_pairs": 5,
+        "p_holm": 0.06341846428337655
+      }
+    },
+    "0.99": {
+      "hnsw": {
+        "qps_mean": 2956.374558609786,
+        "qps_std": 509.15919770124356,
+        "n": 5
+      },
+      "ivfpq": {
+        "qps_mean": null,
+        "qps_std": null,
+        "n": 0
+      },
+      "hybrid": {
+        "qps_mean": 1240.1296070887838,
+        "qps_std": 55.45009264814062,
+        "n": 5
+      },
+      "hybrid_vs_hnsw": {
+        "qps_ratio": 0.4194764846278294,
+        "t": -7.563445660328511,
+        "p_raw": 0.0016378814591537856,
+        "mean_diff_qps": -1716.2449515210028,
+        "n_pairs": 5,
+        "p_holm": 0.0065515258366151425
+      }
+    }
+  },
+  "GATE1": {
+    "criterion": "hybrid within ~10% QPS of flat HNSW at equal recall@10",
+    "by_recall": {
+      "recall_0.9": {
+        "qps_ratio_hybrid_over_hnsw": 0.8347282762959493,
+        "within_10pct": false,
+        "p_holm": 0.18518011351437055
+      },
+      "recall_0.95": {
+        "qps_ratio_hybrid_over_hnsw": 0.7319111258247734,
+        "within_10pct": false,
+        "p_holm": 0.06341846428337655
+      }
+    },
+    "PASSED": false
+  },
+  "build_memory": {
+    "hnsw": {
+      "build_time_s_med": 188.22768453299068,
+      "bytes_per_vec": 656.258362
+    },
+    "ivfpq": {
+      "build_time_s_med": 22.919804849196225,
+      "bytes_per_vec": 24.663732
+    },
+    "hybrid": {
+      "1000": {
+        "build_time_s_med": 49.28971061692573,
+        "build_router_s_med": 39.44715091609396,
+        "build_leaves_s_med": 3.225149675970897,
+        "bytes_per_vec": 664.432317,
+        "nlist": 1000
+      },
+      "2000": {
+        "build_time_s_med": 30.04898150381632,
+        "build_router_s_med": 22.354890739079565,
+        "build_leaves_s_med": 4.383306288160384,
+        "bytes_per_vec": 664.189557,
+        "nlist": 500
+      },
+      "4000": {
+        "build_time_s_med": 19.221578754018992,
+        "build_router_s_med": 11.935998916858807,
+        "build_leaves_s_med": 5.550091680139303,
+        "bytes_per_vec": 664.014673,
+        "nlist": 250
+      },
+      "8000": {
+        "build_time_s_med": 16.656501746037975,
+        "build_router_s_med": 7.055920175975189,
+        "build_leaves_s_med": 8.465228921035305,
+        "bytes_per_vec": 664.075647,
+        "nlist": 125
+      }
+    }
+  }
+}

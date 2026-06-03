@@ -1,0 +1,96 @@
+# ============================================================
+# LaTeX build intermediates (regenerated on compile; keep .tex/.bib/.cls/.bst/.pdf)
+# ============================================================
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.spl
+build*.log
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# ============================================================
+# Large data / vector blobs (NEVER push these — GitHub rejects >100MB;
+# the real datasets live on the compute server, not in the repo)
+# ============================================================
+*.fbin
+*.bin
+*.fvecs
+*.ivecs
+*.bvecs
+*.hdf5
+*.h5
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+data/
+results/t3sw_gt/
+
+# ============================================================
+# Archives / packaged build outputs
+# ============================================================
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# ============================================================
+# Excluded per request: paper, configs, and all writeup/markdown docs
+# (keep only the code in src/ and the results/)
+# ============================================================
+paper/
+*.md
+!README.md
+# recipes.yaml is re-included: reproduce.sh / Stages 1-2 need the pinned config.
+
+# ============================================================
+# Agent/tooling context (internal; not part of the research artifact)
+# ============================================================
+.claude/
+
+# ============================================================
+# OS / editor cruft
+# ============================================================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# ============================================================
+# Run logs / W&B mirrors written by the pipeline (transient, not results)
+# ============================================================
+*.tmp
+*.bak
+nohup.out
+wandb/
+results/*.jsonl
+results/*.csv

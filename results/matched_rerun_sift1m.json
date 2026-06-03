@@ -1,0 +1,2378 @@
+{
+  "A1": {
+    "b_needed_med": {
+      "global": 8.0,
+      "R_d": 8.0,
+      "R_q": 8.0
+    },
+    "latency_ms_med": {
+      "global": 0.12210923565241197,
+      "R_d": 0.16940701535592476,
+      "R_q": 0.12210923565241197
+    },
+    "Rd_floor_misses": 0,
+    "nlist_final": 257,
+    "trajectory": [
+      {
+        "turnover": 0.05,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.13097005795376995,
+          "recall": 0.9254666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.13097005795376995,
+          "recall": 0.9018633540372671
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.13097005795376995,
+          "recall": 0.9093959731543624
+        }
+      },
+      {
+        "turnover": 0.1,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.1318524690189709,
+          "recall": 0.9253666666666668
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.1318524690189709,
+          "recall": 0.9055900621118013
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.1318524690189709,
+          "recall": 0.9107382550335572
+        }
+      },
+      {
+        "turnover": 0.15,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3643399063342561,
+          "recall": 0.9254666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.3643399063342561,
+          "recall": 0.9080745341614908
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3643399063342561,
+          "recall": 0.9080536912751679
+        }
+      },
+      {
+        "turnover": 0.2,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.10929874703288078,
+          "recall": 0.9246333333333334
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.10929874703288078,
+          "recall": 0.9093167701863354
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.10929874703288078,
+          "recall": 0.9073825503355706
+        }
+      },
+      {
+        "turnover": 0.25,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.12121259762595096,
+          "recall": 0.9237000000000001
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.12121259762595096,
+          "recall": 0.9031055900621119
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.12121259762595096,
+          "recall": 0.9087248322147653
+        }
+      },
+      {
+        "turnover": 0.3,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.1909055270565053,
+          "recall": 0.9238999999999999
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.1909055270565053,
+          "recall": 0.9012422360248449
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.1909055270565053,
+          "recall": 0.9087248322147653
+        }
+      },
+      {
+        "turnover": 0.35,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.11009358428418636,
+          "recall": 0.9227333333333334
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.11009358428418636,
+          "recall": 0.9024844720496895
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.11009358428418636,
+          "recall": 0.904026845637584
+        }
+      },
+      {
+        "turnover": 0.4,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.14392288665597636,
+          "recall": 0.923
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.14392288665597636,
+          "recall": 0.9012422360248449
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.14392288665597636,
+          "recall": 0.9100671140939599
+        }
+      },
+      {
+        "turnover": 0.45,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.10084857131975393,
+          "recall": 0.9221666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.10084857131975393,
+          "recall": 0.9037267080745341
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.10084857131975393,
+          "recall": 0.912751677852349
+        }
+      },
+      {
+        "turnover": 0.5,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.11093901928203802,
+          "recall": 0.9218000000000001
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.11093901928203802,
+          "recall": 0.9031055900621119
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.11093901928203802,
+          "recall": 0.9093959731543624
+        }
+      },
+      {
+        "turnover": 0.55,
+        "nlist": 252,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.19759879168123007,
+          "recall": 0.9199666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.19759879168123007,
+          "recall": 0.9006211180124224
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.19759879168123007,
+          "recall": 0.9114093959731544
+        }
+      },
+      {
+        "turnover": 0.6,
+        "nlist": 253,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.11505527165718377,
+          "recall": 0.9197666666666667
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.185644779043893,
+          "recall": 0.9720496894409938
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.11505527165718377,
+          "recall": 0.916778523489933
+        }
+      },
+      {
+        "turnover": 0.65,
+        "nlist": 253,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.11985214302937189,
+          "recall": 0.9192333333333332
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.17655169769811133,
+          "recall": 0.9726708074534162
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.11985214302937189,
+          "recall": 0.9167785234899328
+        }
+      },
+      {
+        "turnover": 0.7,
+        "nlist": 254,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.15253078805593154,
+          "recall": 0.9196000000000001
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.2843857520104696,
+          "recall": 0.9739130434782609
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.15253078805593154,
+          "recall": 0.9228187919463087
+        }
+      },
+      {
+        "turnover": 0.75,
+        "nlist": 255,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.1661306833072255,
+          "recall": 0.92
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.1583793549798429,
+          "recall": 0.9720496894409938
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.1661306833072255,
+          "recall": 0.9221476510067115
+        }
+      },
+      {
+        "turnover": 0.8,
+        "nlist": 255,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.10378288369004926,
+          "recall": 0.9197000000000001
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.16883770935237408,
+          "recall": 0.9720496894409938
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.10378288369004926,
+          "recall": 0.9261744966442953
+        }
+      },
+      {
+        "turnover": 0.85,
+        "nlist": 256,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.12300587367887299,
+          "recall": 0.9198333333333335
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.208387281668062,
+          "recall": 0.9732919254658384
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.12300587367887299,
+          "recall": 0.9214765100671142
+        }
+      },
+      {
+        "turnover": 0.9,
+        "nlist": 257,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2018629543017596,
+          "recall": 0.9191666666666667
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.19592875335365534,
+          "recall": 0.9726708074534162
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2018629543017596,
+          "recall": 0.9275167785234902
+        }
+      },
+      {
+        "turnover": 0.95,
+        "nlist": 257,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.11091238966522117,
+          "recall": 0.9185666666666668
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.18230554399391016,
+          "recall": 0.9720496894409938
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.11091238966522117,
+          "recall": 0.923489932885906
+        }
+      },
+      {
+        "turnover": 1.0,
+        "nlist": 257,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.10641865665093064,
+          "recall": 0.9184333333333334
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.16997632135947544,
+          "recall": 0.9726708074534163
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.10641865665093064,
+          "recall": 0.9140939597315437
+        }
+      }
+    ]
+  },
+  "C0": {
+    "b_needed_med": {
+      "global": 8.0,
+      "R_d": 8.0,
+      "R_q": 8.0
+    },
+    "latency_ms_med": {
+      "global": 0.12521979348578802,
+      "R_d": 0.12816222931724042,
+      "R_q": 0.12521979348578802
+    },
+    "Rd_floor_misses": 0,
+    "nlist_final": 250,
+    "trajectory": [
+      {
+        "turnover": 0.05,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.1353057046265652,
+          "recall": 0.9252666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.1353057046265652,
+          "recall": 0.9043478260869565
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.1353057046265652,
+          "recall": 0.9093959731543624
+        }
+      },
+      {
+        "turnover": 0.1,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.10266965301707387,
+          "recall": 0.9254666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.10266965301707387,
+          "recall": 0.9093167701863356
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.10266965301707387,
+          "recall": 0.9114093959731544
+        }
+      },
+      {
+        "turnover": 0.15,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.12323037798826894,
+          "recall": 0.9254666666666665
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.12323037798826894,
+          "recall": 0.9099378881987578
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.12323037798826894,
+          "recall": 0.9087248322147652
+        }
+      },
+      {
+        "turnover": 0.2,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.11317033367231488,
+          "recall": 0.9247333333333333
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.11317033367231488,
+          "recall": 0.9111801242236024
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.11317033367231488,
+          "recall": 0.9080536912751679
+        }
+      },
+      {
+        "turnover": 0.25,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.1307780846642951,
+          "recall": 0.9239666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.1307780846642951,
+          "recall": 0.9043478260869565
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.1307780846642951,
+          "recall": 0.9093959731543624
+        }
+      },
+      {
+        "turnover": 0.3,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.12371275597251953,
+          "recall": 0.9241333333333334
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.12371275597251953,
+          "recall": 0.9024844720496895
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.12371275597251953,
+          "recall": 0.9100671140939599
+        }
+      },
+      {
+        "turnover": 0.35,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.10892716694312791,
+          "recall": 0.9230666666666668
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.10892716694312791,
+          "recall": 0.9043478260869566
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.10892716694312791,
+          "recall": 0.9053691275167788
+        }
+      },
+      {
+        "turnover": 0.4,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.16303477467348176,
+          "recall": 0.9233333333333333
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.16303477467348176,
+          "recall": 0.9031055900621119
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.16303477467348176,
+          "recall": 0.9114093959731544
+        }
+      },
+      {
+        "turnover": 0.45,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.10937101269761722,
+          "recall": 0.9225666666666668
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.10937101269761722,
+          "recall": 0.9055900621118013
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.10937101269761722,
+          "recall": 0.914765100671141
+        }
+      },
+      {
+        "turnover": 0.5,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.219368686977153,
+          "recall": 0.9221666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.219368686977153,
+          "recall": 0.904968944099379
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.219368686977153,
+          "recall": 0.9120805369127519
+        }
+      },
+      {
+        "turnover": 0.55,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.12672683099905652,
+          "recall": 0.9203999999999999
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.12672683099905652,
+          "recall": 0.9006211180124224
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.12672683099905652,
+          "recall": 0.9134228187919464
+        }
+      },
+      {
+        "turnover": 0.6,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.14901750969390073,
+          "recall": 0.9210666666666666
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.14901750969390073,
+          "recall": 0.9012422360248449
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.14901750969390073,
+          "recall": 0.9187919463087248
+        }
+      },
+      {
+        "turnover": 0.65,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.09982939367182553,
+          "recall": 0.9204333333333334
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.19712804863229394,
+          "recall": 0.9739130434782609
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.09982939367182553,
+          "recall": 0.9181208053691275
+        }
+      },
+      {
+        "turnover": 0.7,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.19305521133355796,
+          "recall": 0.9204333333333334
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.19491313529821733,
+          "recall": 0.9720496894409938
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.19305521133355796,
+          "recall": 0.9228187919463087
+        }
+      },
+      {
+        "turnover": 0.75,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.11814856234317024,
+          "recall": 0.9211666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.11814856234317024,
+          "recall": 0.9012422360248449
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.11814856234317024,
+          "recall": 0.9208053691275166
+        }
+      },
+      {
+        "turnover": 0.8,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.11467141836571196,
+          "recall": 0.9208666666666668
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.11467141836571196,
+          "recall": 0.9012422360248447
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.11467141836571196,
+          "recall": 0.9241610738255035
+        }
+      },
+      {
+        "turnover": 0.85,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.11994259967468679,
+          "recall": 0.9212000000000001
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.11994259967468679,
+          "recall": 0.9031055900621117
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.11994259967468679,
+          "recall": 0.9201342281879196
+        }
+      },
+      {
+        "turnover": 0.9,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.21536104194819927,
+          "recall": 0.921
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.21536104194819927,
+          "recall": 0.9037267080745341
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.21536104194819927,
+          "recall": 0.9261744966442955
+        }
+      },
+      {
+        "turnover": 0.95,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.12959762763542435,
+          "recall": 0.9202000000000001
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.12959762763542435,
+          "recall": 0.9024844720496895
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.12959762763542435,
+          "recall": 0.9221476510067115
+        }
+      },
+      {
+        "turnover": 1.0,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.31790289569956565,
+          "recall": 0.9200666666666666
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.31790289569956565,
+          "recall": 0.906832298136646
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.31790289569956565,
+          "recall": 0.9120805369127519
+        }
+      }
+    ]
+  },
+  "C3": {
+    "b_needed_med": {
+      "global": 8.0,
+      "R_d": 8.0,
+      "R_q": 8.0
+    },
+    "latency_ms_med": {
+      "global": 0.1434239730394135,
+      "R_d": 0.18511817484007528,
+      "R_q": 0.1434239730394135
+    },
+    "Rd_floor_misses": 0,
+    "nlist_final": 257,
+    "trajectory": [
+      {
+        "turnover": 0.05,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.13422200603721043,
+          "recall": 0.9255
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.13422200603721043,
+          "recall": 0.9024844720496895
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.13422200603721043,
+          "recall": 0.9093959731543624
+        }
+      },
+      {
+        "turnover": 0.1,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.15262594004161656,
+          "recall": 0.9255666666666666
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.15262594004161656,
+          "recall": 0.9074534161490685
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.15262594004161656,
+          "recall": 0.9114093959731544
+        }
+      },
+      {
+        "turnover": 0.15,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.11725959833711386,
+          "recall": 0.9255333333333334
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.11725959833711386,
+          "recall": 0.9080745341614908
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.11725959833711386,
+          "recall": 0.9087248322147652
+        }
+      },
+      {
+        "turnover": 0.2,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.1567571529497703,
+          "recall": 0.9247999999999998
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.1567571529497703,
+          "recall": 0.9093167701863354
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.1567571529497703,
+          "recall": 0.9080536912751679
+        }
+      },
+      {
+        "turnover": 0.25,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.10658919299021363,
+          "recall": 0.9238333333333333
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.10658919299021363,
+          "recall": 0.9031055900621119
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.10658919299021363,
+          "recall": 0.9100671140939599
+        }
+      },
+      {
+        "turnover": 0.3,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.12174786130587259,
+          "recall": 0.9240666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.12174786130587259,
+          "recall": 0.9006211180124224
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.12174786130587259,
+          "recall": 0.9107382550335572
+        }
+      },
+      {
+        "turnover": 0.35,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2554043837202092,
+          "recall": 0.9228666666666668
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2554043837202092,
+          "recall": 0.9018633540372671
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2554043837202092,
+          "recall": 0.9053691275167788
+        }
+      },
+      {
+        "turnover": 0.4,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.17403202333177129,
+          "recall": 0.9231333333333333
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.17403202333177129,
+          "recall": 0.9012422360248449
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.17403202333177129,
+          "recall": 0.9114093959731544
+        }
+      },
+      {
+        "turnover": 0.45,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.11952239833772182,
+          "recall": 0.9225666666666666
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.11952239833772182,
+          "recall": 0.9037267080745341
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.11952239833772182,
+          "recall": 0.914765100671141
+        }
+      },
+      {
+        "turnover": 0.5,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3467930359765887,
+          "recall": 0.922
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.3467930359765887,
+          "recall": 0.9031055900621119
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3467930359765887,
+          "recall": 0.9114093959731544
+        }
+      },
+      {
+        "turnover": 0.55,
+        "nlist": 252,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.20098562934435904,
+          "recall": 0.9201666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.20098562934435904,
+          "recall": 0.9006211180124224
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.20098562934435904,
+          "recall": 0.912751677852349
+        }
+      },
+      {
+        "turnover": 0.6,
+        "nlist": 253,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.12217994833675525,
+          "recall": 0.9198666666666668
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.1946002320231249,
+          "recall": 0.9720496894409938
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.12217994833675525,
+          "recall": 0.9181208053691275
+        }
+      },
+      {
+        "turnover": 0.65,
+        "nlist": 253,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 1.1139382846498243,
+          "recall": 0.9193666666666667
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 1.6438148470285037,
+          "recall": 0.9726708074534162
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 1.1139382846498243,
+          "recall": 0.9174496644295301
+        }
+      },
+      {
+        "turnover": 0.7,
+        "nlist": 254,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.5185690789949149,
+          "recall": 0.9195666666666666
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.18429846432991326,
+          "recall": 0.9739130434782609
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.5185690789949149,
+          "recall": 0.9234899328859062
+        }
+      },
+      {
+        "turnover": 0.75,
+        "nlist": 255,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.23595761763863266,
+          "recall": 0.92
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.2479417600358526,
+          "recall": 0.9720496894409938
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.23595761763863266,
+          "recall": 0.9228187919463087
+        }
+      },
+      {
+        "turnover": 0.8,
+        "nlist": 255,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.11802613936985532,
+          "recall": 0.9195
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.1859378853502373,
+          "recall": 0.9714285714285714
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.11802613936985532,
+          "recall": 0.9261744966442953
+        }
+      },
+      {
+        "turnover": 0.85,
+        "nlist": 256,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.12188729263531665,
+          "recall": 0.9197000000000001
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.23582225029046336,
+          "recall": 0.9732919254658384
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.12188729263531665,
+          "recall": 0.9214765100671142
+        }
+      },
+      {
+        "turnover": 0.9,
+        "nlist": 257,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.10184958538350959,
+          "recall": 0.9190333333333335
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.17757927828157943,
+          "recall": 0.9726708074534163
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.10184958538350959,
+          "recall": 0.9268456375838928
+        }
+      },
+      {
+        "turnover": 0.95,
+        "nlist": 257,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.12820931438667077,
+          "recall": 0.9183666666666667
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.20617072866298258,
+          "recall": 0.9720496894409938
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.12820931438667077,
+          "recall": 0.9228187919463087
+        }
+      },
+      {
+        "turnover": 1.0,
+        "nlist": 257,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.1575781727054467,
+          "recall": 0.9181333333333334
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.19560297570812207,
+          "recall": 0.9720496894409938
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.1575781727054467,
+          "recall": 0.9140939597315437
+        }
+      }
+    ]
+  },
+  "A2": {
+    "b_needed_med": {
+      "global": 8.0,
+      "R_d": 8.0,
+      "R_q": 8.0
+    },
+    "latency_ms_med": {
+      "global": 0.2919227149880802,
+      "R_d": 0.4048545146749044,
+      "R_q": 0.2919227149880802
+    },
+    "Rd_floor_misses": 0,
+    "nlist_final": 257,
+    "trajectory": [
+      {
+        "turnover": 0.05,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3511387250230958,
+          "recall": 0.9266333333333333
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.3511387250230958,
+          "recall": 0.9031055900621119
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3511387250230958,
+          "recall": 0.9120805369127517
+        }
+      },
+      {
+        "turnover": 0.1,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.7075153019589683,
+          "recall": 0.9267666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.7075153019589683,
+          "recall": 0.9080745341614908
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.7075153019589683,
+          "recall": 0.912751677852349
+        }
+      },
+      {
+        "turnover": 0.15,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.23420467398439843,
+          "recall": 0.9270333333333335
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.23420467398439843,
+          "recall": 0.9086956521739131
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.23420467398439843,
+          "recall": 0.9100671140939597
+        }
+      },
+      {
+        "turnover": 0.2,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.5047433666574458,
+          "recall": 0.9263333333333333
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.5047433666574458,
+          "recall": 0.9099378881987578
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.5047433666574458,
+          "recall": 0.910738255033557
+        }
+      },
+      {
+        "turnover": 0.25,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2551891766488552,
+          "recall": 0.9252666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2551891766488552,
+          "recall": 0.9031055900621119
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2551891766488552,
+          "recall": 0.9107382550335572
+        }
+      },
+      {
+        "turnover": 0.3,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.28617118663775426,
+          "recall": 0.9254333333333334
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.28617118663775426,
+          "recall": 0.9012422360248449
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.28617118663775426,
+          "recall": 0.9120805369127519
+        }
+      },
+      {
+        "turnover": 0.35,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.25956654168354965,
+          "recall": 0.9245333333333333
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.25956654168354965,
+          "recall": 0.9037267080745341
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.25956654168354965,
+          "recall": 0.9073825503355704
+        }
+      },
+      {
+        "turnover": 0.4,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3168959776715686,
+          "recall": 0.9248000000000001
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.3168959776715686,
+          "recall": 0.9024844720496895
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3168959776715686,
+          "recall": 0.9134228187919463
+        }
+      },
+      {
+        "turnover": 0.45,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2489378577253471,
+          "recall": 0.9239666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2489378577253471,
+          "recall": 0.9043478260869566
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2489378577253471,
+          "recall": 0.9154362416107383
+        }
+      },
+      {
+        "turnover": 0.5,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2507064576881627,
+          "recall": 0.9236000000000001
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2507064576881627,
+          "recall": 0.9037267080745341
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2507064576881627,
+          "recall": 0.912751677852349
+        }
+      },
+      {
+        "turnover": 0.55,
+        "nlist": 252,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3239304249485334,
+          "recall": 0.9220333333333335
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.3239304249485334,
+          "recall": 0.9012422360248449
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3239304249485334,
+          "recall": 0.9134228187919464
+        }
+      },
+      {
+        "turnover": 0.6,
+        "nlist": 253,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2683458309620619,
+          "recall": 0.9220333333333335
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.45088983901465934,
+          "recall": 0.9720496894409938
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2683458309620619,
+          "recall": 0.9187919463087248
+        }
+      },
+      {
+        "turnover": 0.65,
+        "nlist": 253,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.255729823683699,
+          "recall": 0.9215666666666666
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.3961432963454475,
+          "recall": 0.9726708074534162
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.255729823683699,
+          "recall": 0.9181208053691275
+        }
+      },
+      {
+        "turnover": 0.7,
+        "nlist": 254,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.30881497100926936,
+          "recall": 0.9221
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.5535787146848937,
+          "recall": 0.9745341614906833
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.30881497100926936,
+          "recall": 0.9241610738255033
+        }
+      },
+      {
+        "turnover": 0.75,
+        "nlist": 255,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2810492319986224,
+          "recall": 0.9223
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.4135657330043614,
+          "recall": 0.9726708074534163
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2810492319986224,
+          "recall": 0.9241610738255035
+        }
+      },
+      {
+        "turnover": 0.8,
+        "nlist": 255,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.27729333230915165,
+          "recall": 0.9222333333333335
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.4865118526698401,
+          "recall": 0.9726708074534162
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.27729333230915165,
+          "recall": 0.9281879194630873
+        }
+      },
+      {
+        "turnover": 0.85,
+        "nlist": 256,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3412893360170225,
+          "recall": 0.9226666666666666
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.41396057334107655,
+          "recall": 0.9745341614906831
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3412893360170225,
+          "recall": 0.9228187919463087
+        }
+      },
+      {
+        "turnover": 0.9,
+        "nlist": 257,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3256731059712668,
+          "recall": 0.9222666666666667
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.4269674940345188,
+          "recall": 0.9739130434782609
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3256731059712668,
+          "recall": 0.9302013422818793
+        }
+      },
+      {
+        "turnover": 0.95,
+        "nlist": 257,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3075697959866375,
+          "recall": 0.9218999999999999
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.5600177990272641,
+          "recall": 0.9732919254658384
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3075697959866375,
+          "recall": 0.9261744966442953
+        }
+      },
+      {
+        "turnover": 1.0,
+        "nlist": 257,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2976742433384061,
+          "recall": 0.9218333333333333
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.5488202216414114,
+          "recall": 0.9739130434782609
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2976742433384061,
+          "recall": 0.9161073825503355
+        }
+      }
+    ]
+  },
+  "Q": {
+    "b_needed_med": {
+      "global": 8.0,
+      "R_d": 8.0,
+      "R_q": 8.0
+    },
+    "latency_ms_med": {
+      "global": 0.29654605120110017,
+      "R_d": 0.3581965280075868,
+      "R_q": 0.29654605120110017
+    },
+    "Rd_floor_misses": 0,
+    "nlist_final": 257,
+    "trajectory": [
+      {
+        "turnover": 0.05,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.23123623399684828,
+          "recall": 0.9266333333333333
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.23123623399684828,
+          "recall": 0.9031055900621119
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.23123623399684828,
+          "recall": 0.9120805369127517
+        }
+      },
+      {
+        "turnover": 0.1,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3399048529875775,
+          "recall": 0.9267666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.3399048529875775,
+          "recall": 0.9080745341614908
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3399048529875775,
+          "recall": 0.912751677852349
+        }
+      },
+      {
+        "turnover": 0.15,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.22794275164293748,
+          "recall": 0.9270333333333335
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.22794275164293748,
+          "recall": 0.9086956521739131
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.22794275164293748,
+          "recall": 0.9100671140939597
+        }
+      },
+      {
+        "turnover": 0.2,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.37648820302759606,
+          "recall": 0.9263333333333333
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.37648820302759606,
+          "recall": 0.9099378881987578
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.37648820302759606,
+          "recall": 0.910738255033557
+        }
+      },
+      {
+        "turnover": 0.25,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.271993490944927,
+          "recall": 0.9252666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.271993490944927,
+          "recall": 0.9031055900621119
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.271993490944927,
+          "recall": 0.9107382550335572
+        }
+      },
+      {
+        "turnover": 0.3,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2912673593188326,
+          "recall": 0.9254333333333334
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2912673593188326,
+          "recall": 0.9012422360248449
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2912673593188326,
+          "recall": 0.9120805369127519
+        }
+      },
+      {
+        "turnover": 0.35,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.27061114902608097,
+          "recall": 0.9245333333333333
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.27061114902608097,
+          "recall": 0.9037267080745341
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.27061114902608097,
+          "recall": 0.9073825503355704
+        }
+      },
+      {
+        "turnover": 0.4,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.29593497538007796,
+          "recall": 0.9248000000000001
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.29593497538007796,
+          "recall": 0.9024844720496895
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.29593497538007796,
+          "recall": 0.9134228187919463
+        }
+      },
+      {
+        "turnover": 0.45,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3089194366087516,
+          "recall": 0.9239666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.3089194366087516,
+          "recall": 0.9043478260869566
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3089194366087516,
+          "recall": 0.9154362416107383
+        }
+      },
+      {
+        "turnover": 0.5,
+        "nlist": 251,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2971571270221224,
+          "recall": 0.9236000000000001
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2971571270221224,
+          "recall": 0.9037267080745341
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2971571270221224,
+          "recall": 0.912751677852349
+        }
+      },
+      {
+        "turnover": 0.55,
+        "nlist": 252,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2885479936376214,
+          "recall": 0.9220333333333335
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2885479936376214,
+          "recall": 0.9012422360248449
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2885479936376214,
+          "recall": 0.9134228187919464
+        }
+      },
+      {
+        "turnover": 0.6,
+        "nlist": 253,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.28626102504010004,
+          "recall": 0.9220333333333335
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.5237307676579803,
+          "recall": 0.9720496894409938
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.28626102504010004,
+          "recall": 0.9187919463087248
+        }
+      },
+      {
+        "turnover": 0.65,
+        "nlist": 253,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3128458159820487,
+          "recall": 0.9215666666666666
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.48515618437280256,
+          "recall": 0.9726708074534162
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3128458159820487,
+          "recall": 0.9181208053691275
+        }
+      },
+      {
+        "turnover": 0.7,
+        "nlist": 254,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.6033051100093871,
+          "recall": 0.9221
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.48609989369288087,
+          "recall": 0.9745341614906833
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.6033051100093871,
+          "recall": 0.9241610738255033
+        }
+      },
+      {
+        "turnover": 0.75,
+        "nlist": 255,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.23555068431111673,
+          "recall": 0.9223
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.4321782549377531,
+          "recall": 0.9726708074534163
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.23555068431111673,
+          "recall": 0.9241610738255035
+        }
+      },
+      {
+        "turnover": 0.8,
+        "nlist": 255,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2846257753359775,
+          "recall": 0.9222333333333335
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.41467499965801835,
+          "recall": 0.9726708074534162
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2846257753359775,
+          "recall": 0.9281879194630873
+        }
+      },
+      {
+        "turnover": 0.85,
+        "nlist": 256,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.32202006930795807,
+          "recall": 0.9226666666666666
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.4429631183544795,
+          "recall": 0.9745341614906831
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.32202006930795807,
+          "recall": 0.9228187919463087
+        }
+      },
+      {
+        "turnover": 0.9,
+        "nlist": 257,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.4008823193920155,
+          "recall": 0.9222666666666667
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.651481609325856,
+          "recall": 0.9739130434782609
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.4008823193920155,
+          "recall": 0.9302013422818793
+        }
+      },
+      {
+        "turnover": 0.95,
+        "nlist": 257,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3115666073281318,
+          "recall": 0.9218999999999999
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.8240043822831163,
+          "recall": 0.9732919254658384
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3115666073281318,
+          "recall": 0.9261744966442953
+        }
+      },
+      {
+        "turnover": 1.0,
+        "nlist": 257,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.38702200197925174,
+          "recall": 0.9218333333333333
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.6942731240609039,
+          "recall": 0.9739130434782609
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.38702200197925174,
+          "recall": 0.9161073825503355
+        }
+      }
+    ]
+  },
+  "N": {
+    "b_needed_med": {
+      "global": 8.0,
+      "R_d": 8.0,
+      "R_q": 8.0
+    },
+    "latency_ms_med": {
+      "global": 0.2791161886804427,
+      "R_d": 0.2909506855454917,
+      "R_q": 0.2791161886804427
+    },
+    "Rd_floor_misses": 0,
+    "nlist_final": 250,
+    "trajectory": [
+      {
+        "turnover": 0.05,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.21266143000684679,
+          "recall": 0.9266333333333335
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.21266143000684679,
+          "recall": 0.9049689440993788
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.21266143000684679,
+          "recall": 0.9120805369127517
+        }
+      },
+      {
+        "turnover": 0.1,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.5101482217044879,
+          "recall": 0.9268000000000001
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.5101482217044879,
+          "recall": 0.9099378881987578
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.5101482217044879,
+          "recall": 0.912751677852349
+        }
+      },
+      {
+        "turnover": 0.15,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2664952739917984,
+          "recall": 0.9270666666666666
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2664952739917984,
+          "recall": 0.9105590062111801
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2664952739917984,
+          "recall": 0.9100671140939597
+        }
+      },
+      {
+        "turnover": 0.2,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.22719038060555855,
+          "recall": 0.9263666666666668
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.22719038060555855,
+          "recall": 0.9118012422360249
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.22719038060555855,
+          "recall": 0.910738255033557
+        }
+      },
+      {
+        "turnover": 0.25,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2704251166433096,
+          "recall": 0.9253333333333333
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2704251166433096,
+          "recall": 0.9049689440993788
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2704251166433096,
+          "recall": 0.9107382550335572
+        }
+      },
+      {
+        "turnover": 0.3,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3256555396753053,
+          "recall": 0.9254333333333334
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.3256555396753053,
+          "recall": 0.9031055900621119
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3256555396753053,
+          "recall": 0.9120805369127519
+        }
+      },
+      {
+        "turnover": 0.35,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.311690519641464,
+          "recall": 0.9245333333333334
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.311690519641464,
+          "recall": 0.9055900621118013
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.311690519641464,
+          "recall": 0.9073825503355704
+        }
+      },
+      {
+        "turnover": 0.4,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2742257636661331,
+          "recall": 0.9248000000000001
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2742257636661331,
+          "recall": 0.9043478260869566
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2742257636661331,
+          "recall": 0.9134228187919463
+        }
+      },
+      {
+        "turnover": 0.45,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2524977767219146,
+          "recall": 0.924
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2524977767219146,
+          "recall": 0.9062111801242236
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2524977767219146,
+          "recall": 0.9154362416107383
+        }
+      },
+      {
+        "turnover": 0.5,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2830419350260248,
+          "recall": 0.9236333333333334
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2830419350260248,
+          "recall": 0.9055900621118013
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2830419350260248,
+          "recall": 0.912751677852349
+        }
+      },
+      {
+        "turnover": 0.55,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.22610787434192997,
+          "recall": 0.9221
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.22610787434192997,
+          "recall": 0.9012422360248447
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.22610787434192997,
+          "recall": 0.9134228187919464
+        }
+      },
+      {
+        "turnover": 0.6,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.4265218579676002,
+          "recall": 0.9230666666666668
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.4265218579676002,
+          "recall": 0.9012422360248449
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.4265218579676002,
+          "recall": 0.9187919463087248
+        }
+      },
+      {
+        "turnover": 0.65,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.4326637050447365,
+          "recall": 0.9226666666666666
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.4326637050447365,
+          "recall": 0.9
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.4326637050447365,
+          "recall": 0.9181208053691275
+        }
+      },
+      {
+        "turnover": 0.7,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2521072677336633,
+          "recall": 0.9229333333333334
+        },
+        "R_d": {
+          "b_needed": 16,
+          "latency_ms": 0.41522936266846955,
+          "recall": 0.9726708074534163
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2521072677336633,
+          "recall": 0.9241610738255033
+        }
+      },
+      {
+        "turnover": 0.75,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2672389419749379,
+          "recall": 0.9238000000000001
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2672389419749379,
+          "recall": 0.9018633540372671
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2672389419749379,
+          "recall": 0.9241610738255035
+        }
+      },
+      {
+        "turnover": 0.8,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.3143668149908384,
+          "recall": 0.9236666666666666
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.3143668149908384,
+          "recall": 0.901863354037267
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.3143668149908384,
+          "recall": 0.9281879194630873
+        }
+      },
+      {
+        "turnover": 0.85,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.31803212796027464,
+          "recall": 0.9241666666666667
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.31803212796027464,
+          "recall": 0.9043478260869563
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.31803212796027464,
+          "recall": 0.9228187919463087
+        }
+      },
+      {
+        "turnover": 0.9,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.2988594360649586,
+          "recall": 0.9243333333333335
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.2988594360649586,
+          "recall": 0.9049689440993788
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.2988594360649586,
+          "recall": 0.9302013422818793
+        }
+      },
+      {
+        "turnover": 0.95,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.27519044233486056,
+          "recall": 0.9237333333333334
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.27519044233486056,
+          "recall": 0.9037267080745341
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.27519044233486056,
+          "recall": 0.9261744966442953
+        }
+      },
+      {
+        "turnover": 1.0,
+        "nlist": 250,
+        "global": {
+          "b_needed": 8,
+          "latency_ms": 0.34200377529487014,
+          "recall": 0.9236666666666666
+        },
+        "R_d": {
+          "b_needed": 8,
+          "latency_ms": 0.34200377529487014,
+          "recall": 0.9080745341614906
+        },
+        "R_q": {
+          "b_needed": 8,
+          "latency_ms": 0.34200377529487014,
+          "recall": 0.9161073825503355
+        }
+      }
+    ]
+  }
+}
