@@ -1,0 +1,238 @@
+
+===== target recall 0.9 =====
+
+MS-Turing 5M, K=1024   (static costs 1.25x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static           640749     1.000       0%   0.00e+00          0  109->112 
+  refresh          585854     0.914      43%   0.00e+00          0  109->102 
+  splitmerge       620368     0.968      16%   2.68e+08    3991584  109->120 
+  dedrift          617730     0.964      18%   2.20e+09    1605155  109->113 
+  lloyd1           531340     0.829      86%   1.02e+11    8699174  109->95  
+  relocate         574073     0.896      52%   2.76e+08    1831751  109->106 
+  locallloyd       560553     0.875      63%   1.87e+09    5847132  109->100 
+  recluster        513635     0.802     100%   1.56e+11  100000000  109->102 
+  ll_norelocate     570986     0.891      55%   6.88e+08    2620074  109->99  
+  recluster4       534963     0.835      83%   3.90e+10   25000000  109->102 
+
+MS-Turing 5M, K=4096   (static costs 1.30x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static           384482     1.000       0%   0.00e+00          0  266->260 
+  refresh          345420     0.898      44%   0.00e+00          0  266->230 
+  splitmerge       371032     0.965      15%   1.17e+09    4833600  266->287 
+  dedrift          361779     0.941      26%   1.57e+10    2061682  266->258 
+  lloyd1           298003     0.775      98%   4.10e+11    7307921  266->201 
+  relocate         336644     0.876      54%   1.44e+09    2352111  266->253 
+  locallloyd       326993     0.850      65%   3.06e+09    5122057  266->233 
+  recluster        295860     0.770     100%   1.27e+12  100000000  266->227 
+  recluster4       312874     0.814      81%   3.17e+11   25000000  266->227 
+  recluster:every=20     378570     0.985       7%   6.34e+10    5000000  266->227 
+
+SIFT 500k (rotating)   (static costs 1.42x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static            12465     1.000       0%   0.00e+00          0   15->20  
+  refresh           11323     0.908      31%   0.00e+00          0   15->20  
+  splitmerge        11187     0.897      35%   2.89e+07     497940   15->22  
+  dedrift           11617     0.932      23%   6.79e+08     264841   15->22  
+  lloyd1             9225     0.740      89%   1.02e+10     886540   15->16  
+  relocate           9852     0.790      71%   3.03e+07     223957   15->19  
+  locallloyd         9131     0.733      91%   1.30e+08     662801   15->16  
+  recluster          8805     0.706     100%   6.39e+10   10000000   15->15  
+  ll_norelocate      10096     0.810      65%   8.87e+07     448140   15->17  
+  recluster4         9486     0.761      81%   1.60e+10    2500000   15->15  
+
+GIST 500k (rotating)   (static costs 1.37x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static            33395     1.000       0%   0.00e+00          0   33->42  
+  refresh           30252     0.906      35%   0.00e+00          0   33->38  
+  splitmerge        27390     0.820      66%   4.35e+07     669027   33->54  
+  dedrift           28412     0.851      55%   6.90e+08     331706   33->46  
+  lloyd1            25815     0.773      84%   1.02e+10     896727   33->32  
+  relocate          25185     0.754      91%   3.65e+07     303531   33->48  
+  locallloyd        23281     0.697     111%   1.54e+08     807803   33->39  
+  recluster         24324     0.728     100%   6.39e+10   10000000   33->34  
+  ll_norelocate      28026     0.839      59%   9.94e+07     444466   33->32  
+  recluster4        25960     0.777      82%   1.60e+10    2500000   33->34  
+
+SIFT, random order (control)   (static costs 1.00x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static             8457     1.000      -0%   0.00e+00          0   14->14  
+  refresh            8427     0.996     -96%   0.00e+00          0   14->14  
+  splitmerge         8372     0.990    -270%   3.25e+05      19124   14->15  
+  dedrift            8447     0.999     -33%   6.58e+08      31968   14->14  
+  lloyd1             8214     0.971    -766%   1.02e+10     300351   14->13  
+  relocate           8299     0.981    -498%   4.32e+06      12709   14->14  
+  locallloyd         8322     0.984    -425%   2.55e+07      34340   14->14  
+  recluster          8489     1.004     100%   6.39e+10   10000000   14->14  
+  recluster4         8473     1.002      49%   1.60e+10    2500000   14->14  
+
+GIST, random order (control)   (static costs 0.96x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static            23340     1.000      -0%   0.00e+00          0   33->33  
+  refresh           23561     1.009      26%   0.00e+00          0   33->33  
+  splitmerge        21803     0.934    -178%   6.15e+06     107680   33->35  
+  dedrift           22665     0.971     -78%   6.52e+08      86660   33->34  
+  lloyd1            23318     0.999      -3%   1.02e+10     298155   33->32  
+  relocate          21332     0.914    -232%   4.90e+06      52512   33->34  
+  locallloyd        21285     0.912    -238%   3.74e+07      92179   33->34  
+  recluster         24205     1.037     100%   6.39e+10   10000000   33->34  
+  recluster4        23923     1.025      67%   1.60e+10    2500000   33->34  
+
+===== target recall 0.95 =====
+
+MS-Turing 5M, K=1024   (static costs 1.19x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static          1180216     1.000       0%   0.00e+00          0  206->203 
+  refresh         1092123     0.925      46%   0.00e+00          0  206->192 
+  splitmerge      1113049     0.943      35%   2.68e+08    3991584  206->217 
+  dedrift         1123724     0.952      30%   2.20e+09    1605155  206->209 
+  lloyd1          1038624     0.880      74%   1.02e+11    8699174  206->190 
+  relocate        1063416     0.901      61%   2.76e+08    1831751  206->203 
+  locallloyd      1059303     0.898      63%   1.87e+09    5847132  206->188 
+  recluster        989761     0.839     100%   1.56e+11  100000000  206->198 
+  ll_norelocate    1083304     0.918      51%   6.88e+08    2620074  206->194 
+  recluster4      1014816     0.860      87%   3.90e+10   25000000  206->198 
+
+MS-Turing 5M, K=4096   (static costs 1.24x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static           814521     1.000       0%   0.00e+00          0  571->542 
+  refresh          751970     0.923      40%   0.00e+00          0  571->531 
+  splitmerge       785488     0.964      18%   1.17e+09    4833600  571->615 
+  dedrift          778336     0.956      23%   1.57e+10    2061682  571->562 
+  lloyd1           676825     0.831      88%   4.10e+11    7307921  571->470 
+  relocate         733552     0.901      51%   1.44e+09    2352111  571->551 
+  locallloyd       717590     0.881      62%   3.06e+09    5122057  571->510 
+  recluster        657176     0.807     100%   1.27e+12  100000000  571->510 
+  recluster4       690375     0.848      79%   3.17e+11   25000000  571->510 
+  recluster:every=20     805071     0.988       6%   6.34e+10    5000000  571->510 
+
+SIFT 500k (rotating)   (static costs 1.41x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static            19144     1.000       0%   0.00e+00          0   24->33  
+  refresh           17141     0.895      36%   0.00e+00          0   24->31  
+  splitmerge        17030     0.890      38%   2.89e+07     497940   24->35  
+  dedrift           17494     0.914      29%   6.79e+08     264841   24->35  
+  lloyd1            13961     0.729      93%   1.02e+10     886540   24->25  
+  relocate          14946     0.781      75%   3.03e+07     223957   24->30  
+  locallloyd        13924     0.727      93%   1.30e+08     662801   24->26  
+  recluster         13549     0.708     100%   6.39e+10   10000000   24->24  
+  ll_norelocate      15327     0.801      68%   8.87e+07     448140   24->27  
+  recluster4        14501     0.757      83%   1.60e+10    2500000   24->24  
+
+GIST 500k (rotating)   (static costs 1.34x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static            50132     1.000       0%   0.00e+00          0   52->68  
+  refresh           45353     0.905      37%   0.00e+00          0   52->59  
+  splitmerge        40996     0.818      71%   4.35e+07     669027   52->82  
+  dedrift           43188     0.861      54%   6.90e+08     331706   52->75  
+  lloyd1            39276     0.783      85%   1.02e+10     896727   52->52  
+  relocate          37820     0.754      96%   3.65e+07     303531   52->74  
+  locallloyd        36460     0.727     107%   1.54e+08     807803   52->64  
+  recluster         37340     0.745     100%   6.39e+10   10000000   52->55  
+  ll_norelocate      42595     0.850      59%   9.94e+07     444466   52->51  
+  recluster4        39812     0.794      81%   1.60e+10    2500000   52->55  
+
+SIFT, random order (control)   (static costs 1.01x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static            13130     1.000       0%   0.00e+00          0   22->23  
+  refresh           13058     0.995      37%   0.00e+00          0   22->23  
+  splitmerge        12867     0.980     138%   3.25e+05      19124   22->23  
+  dedrift           13113     0.999       9%   6.58e+08      31968   22->23  
+  lloyd1            12489     0.951     336%   1.02e+10     300351   22->21  
+  relocate          12835     0.978     155%   4.32e+06      12709   22->23  
+  locallloyd        12841     0.978     151%   2.55e+07      34340   22->23  
+  recluster         12939     0.985     100%   6.39e+10   10000000   22->22  
+  recluster4        12989     0.989      74%   1.60e+10    2500000   22->22  
+
+GIST, random order (control)   (static costs 0.98x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static            36611     1.000      -0%   0.00e+00          0   50->53  
+  refresh           36093     0.986     -71%   0.00e+00          0   50->52  
+  splitmerge        34131     0.932    -341%   6.15e+06     107680   50->56  
+  dedrift           35604     0.972    -139%   6.52e+08      86660   50->55  
+  lloyd1            35983     0.983     -87%   1.02e+10     298155   50->51  
+  relocate          32952     0.900    -504%   4.90e+06      52512   50->53  
+  locallloyd        32949     0.900    -504%   3.74e+07      92179   50->53  
+  recluster         37338     1.020     100%   6.39e+10   10000000   50->54  
+  recluster4        36678     1.002       9%   1.60e+10    2500000   50->54  
+
+===== target recall 0.99 =====
+
+MS-Turing 5M, K=1024   (static costs 1.10x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static          2571968     1.000       0%   0.00e+00          0  468->464 
+  refresh         2478411     0.964      40%   0.00e+00          0  468->455 
+  splitmerge      2513916     0.977      25%   2.68e+08    3991584  468->498 
+  dedrift         2515778     0.978      24%   2.20e+09    1605155  468->476 
+  lloyd1          2393283     0.931      76%   1.02e+11    8699174  468->467 
+  relocate        2355606     0.916      92%   2.76e+08    1831751  468->455 
+  locallloyd      2368035     0.921      87%   1.87e+09    5847132  468->437 
+  recluster       2337046     0.909     100%   1.56e+11  100000000  468->449 
+  ll_norelocate    2448270     0.952      53%   6.88e+08    2620074  468->453 
+  recluster4      2350871     0.914      94%   3.90e+10   25000000  468->449 
+
+MS-Turing 5M, K=4096   (static costs 1.15x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static          2146549     1.000       0%   0.00e+00          0 1529->1522
+  refresh         2022963     0.942      45%   0.00e+00          0 1529->1529
+  splitmerge      2055933     0.958      33%   1.17e+09    4833600 1529->1581
+  dedrift         2062439     0.961      31%   1.57e+10    2061682 1529->1569
+  lloyd1          1894942     0.883      91%   4.10e+11    7307921 1529->1432
+  relocate        1995403     0.930      55%   1.44e+09    2352111 1529->1554
+  locallloyd      1933427     0.901      77%   3.06e+09    5122057 1529->1465
+  recluster       1870927     0.872     100%   1.27e+12  100000000 1529->1438
+  recluster4      1942547     0.905      74%   3.17e+11   25000000 1529->1438
+  recluster:every=20    2126074     0.990       7%   6.34e+10    5000000 1529->1438
+
+SIFT 500k (rotating)   (static costs 1.36x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static            38528     1.000       0%   0.00e+00          0   53->72  
+  refresh           35813     0.930      27%   0.00e+00          0   53->70  
+  splitmerge        34994     0.908      35%   2.89e+07     497940   53->73  
+  dedrift           35621     0.925      28%   6.79e+08     264841   53->75  
+  lloyd1            29200     0.758      91%   1.02e+10     886540   53->55  
+  relocate          31662     0.822      67%   3.03e+07     223957   53->67  
+  locallloyd        29703     0.771      86%   1.30e+08     662801   53->58  
+  recluster         28307     0.735     100%   6.39e+10   10000000   53->54  
+  ll_norelocate      32393     0.841      60%   8.87e+07     448140   53->60  
+  recluster4        29939     0.777      84%   1.60e+10    2500000   53->54  
+
+GIST 500k (rotating)   (static costs 1.26x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static            94724     1.000       0%   0.00e+00          0  101->142 
+  refresh           88981     0.939      30%   0.00e+00          0  101->127 
+  splitmerge        82917     0.875      61%   4.35e+07     669027  101->165 
+  dedrift           84021     0.887      55%   6.90e+08     331706  101->152 
+  lloyd1            78319     0.827      85%   1.02e+10     896727  101->111 
+  relocate          81372     0.859      69%   3.65e+07     303531  101->169 
+  locallloyd        71948     0.760     117%   1.54e+08     807803  101->127 
+  recluster         75327     0.795     100%   6.39e+10   10000000  101->124 
+  ll_norelocate      82545     0.871      63%   9.94e+07     444466  101->108 
+  recluster4        79153     0.836      80%   1.60e+10    2500000  101->124 
+
+SIFT, random order (control)   (static costs 1.01x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static            27237     1.000       0%   0.00e+00          0   50->51  
+  refresh           27204     0.999      15%   0.00e+00          0   50->51  
+  splitmerge        26785     0.983     209%   3.25e+05      19124   50->51  
+  dedrift           27204     0.999      15%   6.58e+08      31968   50->51  
+  lloyd1            26038     0.956     556%   1.02e+10     300351   50->48  
+  relocate          26737     0.982     232%   4.32e+06      12709   50->50  
+  locallloyd        26774     0.983     215%   2.55e+07      34340   50->50  
+  recluster         27021     0.992     100%   6.39e+10   10000000   50->49  
+  recluster4        27066     0.994      79%   1.60e+10    2500000   50->49  
+
+GIST, random order (control)   (static costs 0.96x recluster)
+  method          mean dc vs static gap rec.   maint dc      moved    b0->bT
+  static            71316     1.000      -0%   0.00e+00          0  106->105 
+  refresh           71861     1.008      16%   0.00e+00          0  106->109 
+  splitmerge        67712     0.949    -108%   6.15e+06     107680  106->114 
+  dedrift           71121     0.997      -6%   6.52e+08      86660  106->113 
+  lloyd1            73332     1.028      60%   1.02e+10     298155  106->110 
+  relocate          66847     0.937    -133%   4.90e+06      52512  106->115 
+  locallloyd        66551     0.933    -142%   3.74e+07      92179  106->113 
+  recluster         74665     1.047     100%   6.39e+10   10000000  106->112 
+  recluster4        73166     1.026      55%   1.60e+10    2500000  106->112 
+wrote fig_cost_traj_09
+wrote fig_cost_traj_099
+wrote fig_b_vs_cost
+wrote fig_pareto

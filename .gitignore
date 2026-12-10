@@ -94,3 +94,5 @@ nohup.out
 wandb/
 results/*.jsonl
 results/*.csv
+# Paper drafts (kept local)
+paper_*/
