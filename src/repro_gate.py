@@ -1,12 +1,14 @@
-"""Baseline reproduction gate (S1 -> gate).
+"""Baseline reproduction check, run before the main sweeps.
 
-Binding harness-correctness checks (the ±0.5% concern is fundamentally about whether the
-metric / GT alignment / distance computation are correct):
+Sanity checks on the evaluation code: is the recall metric, the ground-truth alignment and
+the distance computation correct? The labels C1-C5 match the keys in the output JSON.
+The run passes only if all of C1-C4 hold:
   C1  Flat L2 recall@10 == 1.000 (tie-tolerant >= 0.999)         -> metric+GT+recall correct
   C2  IVFFlat @ nprobe=nlist recall@10 == 1.000 (>= 0.999)        -> IVF routing exact when exhaustive
   C3  HNSW recall@10 monotone in ef, asymptote >= 0.99           -> matches published HNSW SIFT1M
   C4  IVFPQ recall@10 monotone in nprobe, saturates < 1.0        -> matches published PQ behavior
   C5  Pareto ordering: at matched recall@10≈0.9, HNSW QPS > IVFPQ -> HNSW is the bar to clear
+      (C5 is read off the logged frontiers; it is not part of the pass/fail verdict.)
 
 Produces the recall@10-vs-QPS frontiers for HNSW and IVF-PQ and logs them to W&B + CSV.
 """

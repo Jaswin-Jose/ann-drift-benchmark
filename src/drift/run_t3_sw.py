@@ -1,11 +1,14 @@
-"""T3 SCALE-CONTROLLED re-run (fixes the insert-only confounds). Uses the BigANN sliding-window
-runbook for msturing-10M: insert+delete so the live window holds ~constant (~5M) while the
-distribution ROTATES (clusters appear AND disappear) -> isolates DRIFT from SCALE. Higher b-grid
-(up to 256) so b_needed is NOT censored: we can tell "fails at any budget" from "costs more b".
+"""Scale-controlled rotating-drift experiment (T3-SW) on MS-Turing-10M.
 
-Per checkpoint: apply (insert delta, delete delta); exact GT over the current (bounded) live set
-(shared across arms, cached); each arm's recall-targeted adaptive b to hold the floor -> per-arm
-floor-misses AND b_needed (now un-censored) AND latency. Reads scoped to bounded-window drift.
+Uses the BigANN sliding-window runbook for msturing-10M: inserts and deletes keep the live window
+at a roughly constant size (~5M) while the distribution rotates (clusters appear and disappear).
+This separates drift from growth in index size, which an insert-only trace mixes together. The
+b-grid goes up to 256 so b_needed is not censored: we can tell "fails at any budget" apart from
+"needs a larger b".
+
+Per checkpoint: apply (insert delta, delete delta); compute exact GT over the current (bounded)
+live set (shared across arms, cached); find each arm's smallest b that holds the recall floor.
+Reports per-arm floor misses, b_needed and latency. The results apply to bounded-window drift.
 """
 from __future__ import annotations
 import sys, os, json, time, argparse
@@ -16,8 +19,9 @@ from dmetrics import per_region_recall
 from arms import make_arm, _faiss_threads
 
 DATA = "data/t3"; FLOOR = 0.90; EF = 64
-# C0=floor(static); A1/C3/A2=incremental re-center; R=full partitioned recluster (rebuild ref);
-# C1=monolithic (partition-vs-not CONTEXT, not the re-centering reference).
+# C0 = static, no maintenance (lower bound); A1/C3/A2 = incremental re-centering;
+# R = full-recluster baseline (rebuild reference); C1 = monolithic HNSW (context for
+# partitioned vs not partitioned; not the re-centering reference).
 ARMS = ["C0", "A1", "C3", "A2", "R", "C1"]
 
 
@@ -34,9 +38,9 @@ def main():
     ap.add_argument("--qsub", type=int, default=2000)
     ap.add_argument("--index-nlist", type=int, default=250)
     ap.add_argument("--threads", type=int, default=64)
-    ap.add_argument("--b-grid", default="48,64,72,80,88,96,104,112,120,128,160,192,256")  # finer + ceiling guard
+    ap.add_argument("--b-grid", default="48,64,72,80,88,96,104,112,120,128,160,192,256")  # fine steps + high ceiling
     ap.add_argument("--arms", default="C0,A1,C3,A2,R,C1")   # subset filter (e.g. just R)
-    ap.add_argument("--r-recluster-every", type=int, default=5)  # R rebuild cadence N* (stale between)
+    ap.add_argument("--r-recluster-every", type=int, default=5)  # R reclusters every N maintain calls (stale in between)
     args = ap.parse_args()
     arms_list = args.arms.split(",")
     B_GRID = [int(x) for x in args.b_grid.split(",")]
@@ -141,7 +145,7 @@ def main():
               f"b_med={out[arm_name]['b_needed_med']} regen={total_regen:.1f}s pq={pq*1e3:.2f}ms "
               f"nlist->{traj[-1]['nlist']} | TCO(u=1)={tco['1.0']:.0f}s TCO(u=16)={tco['16.0']:.0f}s")
     json.dump(out, open("results/t3sw_msturing.json", "w"), indent=2, default=float)
-    # three-way TCO frame (incremental re-center A1/C3/A2 vs rebuild C1 vs static C0)
+    # TCO table: incremental re-centering (A1/C3/A2) vs rebuild (R, C1) vs static (C0)
     print("\n== three-way TCO (regen + query-weighted) vs update_rate — incremental vs rebuild vs static ==")
     urates = yaml.safe_load(open("recipes.yaml"))["drift"]["update_rate_grid"]
     print("  arm  | regen_s | " + " ".join(f"u={u}" for u in urates))

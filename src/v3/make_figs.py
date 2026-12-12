@@ -1,7 +1,7 @@
 """v3 figures, LaTeX tables and the numbers quoted in the paper, from results/v3/*.json.
 
 argv   (none)
-out    paper_tmlr/fig_*.pdf, paper_tmlr/tab_*.tex, results/v3/numbers_print.txt (stdout copy)
+out    paper/fig_*.pdf, paper/tab_*.tex, results/v3/numbers_print.txt (stdout copy)
 """
 from __future__ import annotations
 import json
@@ -11,7 +11,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-R, P = "results/v3", "paper_tmlr"
+R, P = "results/v3", "paper"
+os.makedirs(P, exist_ok=True)
 DS = [("sift_cluh_nl1024", "SIFT"), ("gist_cluh_nl1024", "GIST"), ("msturingh_nl4096", "MS-Turing")]
 CTRL = [("sift_rndh_nl1024", "SIFT, random order"), ("gist_rndh_nl1024", "GIST, random order")]
 RULES = [("fixed", "Fixed probe count", "#52514e", "s"), ("ratio", "Centroid ratio", "#eda100", "^"),

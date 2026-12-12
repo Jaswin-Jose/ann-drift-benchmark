@@ -1,4 +1,4 @@
-"""Dataset loaders + exact-kNN ground truth (S0).
+"""Dataset loaders + exact-kNN ground truth.
 
 All datasets are ann-benchmarks HDF5 files with keys:
   train      (n_base, d)  float32   base vectors

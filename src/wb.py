@@ -1,4 +1,4 @@
-"""W&B logging wrapper (offline-by-default) with a robust local JSONL/CSV mirror.
+"""W&B logging wrapper (offline by default) with a local JSONL/CSV mirror.
 
 We log every experiment to W&B (offline by default). Runs are written under
 $WANDB_DIR (default: the current directory's wandb/) and can be synced later with

@@ -1,12 +1,13 @@
-"""Region model for the drift harness (Step 0).
+"""Region model for the drift experiments.
 
-Regions are unions of k-means router cells (reusing the same partitioning family as the G1
-hybrid), grown to a target **mass fraction** (OPEN-1: R_d ≈ R_q ≈ 5 %, not single cells —
-single cells are noise-dominated on GIST). Two distinguished, well-separated region sets:
+Regions are unions of k-means router cells (the same kind of partition as the static hybrid
+index), grown to a target **mass fraction** (R_d ≈ R_q ≈ 5 %). We use groups of cells rather
+than single cells because single cells are dominated by noise on GIST. Two well-separated
+region sets are defined:
 
-  R_d (data-drift)  — starts sparse/empty; the insert stream populates it over the trace.
-  R_q (query-drift) — already populated, data-stable; its *query* mass rises over the trace.
-  rest              — everything else.
+  R_d (data-drift)  : starts sparse/empty; the insert stream populates it over the trace.
+  R_q (query-drift) : already populated, data-stable; its *query* mass rises over the trace.
+  rest              : everything else.
 
 Separation between R_d and R_q is a knob (near/mid/far): R_d's seed cell is chosen at a
 quantile of the centroid-distance distribution from R_q's seed. region_of() labels any vector
@@ -71,8 +72,8 @@ def fit_regions(base: np.ndarray, nlist: int, rd_mass=0.05, rq_mass=0.05,
                 centroids=None) -> RegionModel:
     """Fit (or reuse) a k-means partition and grow R_d/R_q to target mass fractions.
 
-    Pass `centroids` to SKIP k-means (reuse a persisted partition across mass/separation
-    configs — one k-means per dataset, many region configs)."""
+    Pass `centroids` to skip k-means and reuse a saved partition across mass/separation
+    configs (one k-means per dataset, many region configs)."""
     d = base.shape[1]
     rng = np.random.default_rng(seed)
     n = base.shape[0]

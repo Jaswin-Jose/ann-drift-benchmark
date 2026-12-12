@@ -1,9 +1,10 @@
-"""Aggregate per-seed sweep results (S5) -> Pareto plot, paired t-tests, Gate-1 verdict.
+"""Aggregate per-seed sweep results into a Pareto plot, paired t-tests and a pass/fail check.
 
 Reads results/sweep_<dataset>_seed*.json. For each seed and method, builds the recall-vs-QPS
 frontier and interpolates QPS at target recalls {0.85,0.90,0.95,0.99}. Compares hybrid vs flat
 HNSW (and vs IVF-PQ) with a paired t-test across seeds (paired by seed), Holm-corrected across
-targets. Emits the Gate-1 decision: is the hybrid within ~5-10% QPS of flat HNSW at equal recall?
+targets. Then checks whether the hybrid is within ~10% QPS of flat HNSW at equal recall
+(the "GATE1" entry in the output JSON).
 """
 from __future__ import annotations
 import sys, os, json, glob, argparse
@@ -14,7 +15,7 @@ from stats import qps_at_recall, paired_ttest
 from plot import plot_frontiers
 
 TARGETS = [0.85, 0.90, 0.95, 0.99]
-GATE_TARGETS = [0.90, 0.95]      # the recall levels Gate 1 is judged at
+GATE_TARGETS = [0.90, 0.95]      # recall levels at which the hybrid-vs-HNSW QPS check is made
 GATE_QPS_FRACTION = 0.90          # "within ~10% QPS of flat HNSW"
 
 
@@ -90,7 +91,7 @@ def main():
         for t, pc in zip(raw_p_keys, hp):
             summary["targets"][t]["hybrid_vs_hnsw"]["p_holm"] = float(pc)
 
-    # ---- Gate 1 verdict ----
+    # ---- pass/fail: hybrid within 10% QPS of HNSW at the GATE_TARGETS recalls ----
     gate = {}
     pass_flags = []
     for t in GATE_TARGETS:
@@ -104,7 +105,7 @@ def main():
     summary["GATE1"] = {"criterion": "hybrid within ~10% QPS of flat HNSW at equal recall@10",
                         "by_recall": gate, "PASSED": gate_passed}
 
-    # ---- build/tuning time + memory (R8/R9, first-class metrics) ----
+    # ---- build/tuning time + memory, reported alongside QPS ----
     def med(xs):
         xs = [x for x in xs if x is not None]
         return float(np.median(xs)) if xs else None

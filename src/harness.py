@@ -1,4 +1,4 @@
-"""Shared evaluation harness so every method is measured identically (fairness).
+"""Shared evaluation code, so every method is measured the same way.
 
 eval_point() runs one operating point: sets the method's tunable parameter, measures
 single-thread QPS (primary) and optional multi-thread QPS, and computes recall@{1,10,100}

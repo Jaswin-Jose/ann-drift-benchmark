@@ -1,5 +1,4 @@
-# recipes.yaml — hyperparameters for the G1 hybrid-index experiments.
-# All compute runs on the HPC server (~/r4). Edited locally, rsync'd to server.
+# Fixed hyperparameters for the first study (static comparison and synthetic drift).
 
 paths:
   data_dir: data
@@ -35,7 +34,7 @@ ivfpq:
   nlist: 1024
   m: 16                 # subquantizers (sift: 128/16=8 dims each; gist set per-dataset below)
   nbits: 8
-  nprobe_sweep: [1, 2, 4, 8, 16, 32, 64, 128]   # IVF-PQ saturates by ~32; 256 only adds slow single-thread time
+  nprobe_sweep: [1, 2, 4, 8, 16, 32, 64, 128]   # IVF-PQ recall stops improving by ~32
   gist_m: 32            # gist 960-D: 960/32 = 30 dims/subquantizer
   # IVFFlat sanity (no PQ) to validate IVF routing in isolation
   ivfflat_nprobe_sweep: [1, 4, 16, 64, 256, 1024]
@@ -64,29 +63,29 @@ eval:
   seeds: [0, 1, 2, 3, 4]
   query_subsample: null     # null = use full query set; else int
 
-# ---- Phase 2 / Step-0 drift+query harness (validated 2026-06-01; arms NOT built yet) ----
+# ---- Drift and query workload ----
 drift:
-  nlist: 1000              # REGION-MODEL cells (workload/metrics; validated; GT keyed to it)
-  index_nlist: 250         # ANN INDEX partition (leaf~1800 at 450k live; Gate-1's competitive zone)
+  nlist: 1000              # cells of the region model used by the workload and metrics; ground truth is keyed to it
+  index_nlist: 250         # partitions of the index itself (about 1800 vectors per leaf at 450k live)
   live_frac: 0.45            # live_size = 0.45*n_base (=>100% turnover feasible with 1M total;
-                             # ~1M live needs more vectors, e.g. T3/BigANN — see validation note)
+                             # a ~1M live set would need a larger collection such as MS-Turing)
   n_checkpoints: 20          # every 5% turnover
   turnover_max: 1.0
   separation_grid: [near, mid, far]
   rho_grid: [0.0, 0.25, 0.5, 0.75, 1.0]
   # churn velocity (updates/query), distinct from turnover. Includes QUERY-HEAVY points (<1) so the
-  # G6 break-even crossover (where periodic rebuild amortizes) is bracketed & OBSERVED, not assumed.
+  # break-even point where a periodic rebuild pays off is observed, not assumed.
   update_rate_grid: [0.0625, 0.25, 1.0, 4.0, 16.0]
   region_mass:               # per-dataset: chosen so each region holds >=100 distinct test queries
     sift1m: 0.05             # 5% -> R_d 546 / R_q 497 distinct queries (ample)
-    gist1m: 0.10             # WIDENED from 0.05 (48/62, thin) -> R_d 116 / R_q 117 distinct
+    gist1m: 0.10             # 0.05 gave too few queries (48/62) -> R_d 116 / R_q 117 distinct
   query_hot_baseline: 0.10
   query_hot_peak: 0.60
   tco_recall_floor: 0.90
-  # Compute cut (OPEN-3): run rho x separation grid at one turnover trajectory; turnover sweep at rho=0.
-  # T3 real drift trace: BigANN streaming (reachable; 4.7TB free) — needs a runbook->Workload adapter.
+  # To limit compute: the rho x separation grid uses one turnover trajectory; the turnover sweep uses rho=0.
+  # The real drift trace (Big-ANN streaming, MS-Turing) is run by src/drift/run_t3_sw.py.
 
-# Reproduction-gate reference anchors (published, for the ±0.5% check). See repro_gate.py.
+# Published reference values for the reproduction check in repro_gate.py (±0.5%).
 reference:
   flat_recall10_exact: 1.0          # exact index must return recall@10 == 1.0 (tie-tolerant)
   hnsw_recall10_asymptote_min: 0.99  # HNSW SIFT1M recall@10 saturates >= ~0.99 at high ef

@@ -1,8 +1,8 @@
-"""Run the REAL Quake (OSDI'25, marius-team/quake) on the SAME scale-controlled
-MS-Turing-10M sliding-window trace as arm R, under the SAME matched-recall protocol:
+"""Run Quake (OSDI'25, marius-team/quake) on the same scale-controlled MS-Turing-10M
+sliding-window trace as the full-recluster baseline R, with the same matched-recall protocol:
 build at nlist=250, apply insert+delete deltas per checkpoint, run Quake's adaptive
 maintenance, then sweep nprobe to find the smallest hitting recall@10 >= 0.90 against
-the SHARED cached GT (results/t3sw_gt). Report per-checkpoint b_needed (=nprobe),
+the shared cached GT (results/t3sw_gt). Report per-checkpoint b_needed (=nprobe),
 per-query latency, and cumulative maintenance (regen) wall-time.
 
 CPU build (faiss-cpu substrate, same as our C0/A1/R arms). Metric = L2 (the cached GT
@@ -18,9 +18,10 @@ from quake import QuakeIndex, IndexBuildParams, SearchParams, MaintenancePolicyP
 DATA = os.environ.get("R4_DATA", "data/t3")
 GTDIR = "results/t3sw_gt"
 FLOOR = 0.90; NCK = 10; QSUB = 2000; NLIST = 250; K = 10
-# Quake CPU search is slow; evaluate recall on the first QEVAL of the SAME cached
-# 2000-query GT (b_needed is robust to query count) and early-stop the ascending
-# nprobe sweep at the first b that holds the floor (same as arm R reports).
+# Quake CPU search is slow, so recall is evaluated on the first QEVAL queries of the same
+# cached 2000-query GT (b_needed is not sensitive to the query count). The ascending nprobe
+# sweep stops at the first b that holds the floor. This gives the same quantity (smallest b
+# reaching the floor) that run_t3_sw.py reports for R.
 QEVAL = 500
 B_GRID = [48, 64, 72, 80, 88, 96, 104, 112, 120, 128, 160, 192, 256]
 NTHREADS = 8
@@ -103,7 +104,7 @@ def main():
         last_lat = last_rec = None
         for b in B_GRID:
             sp = SearchParams(); sp.k = K; sp.nprobe = int(b)
-            sp.num_threads = NTHREADS; sp.batched_scan = False  # default-True path heap-corrupts at scale
+            sp.num_threads = NTHREADS; sp.batched_scan = False  # batched_scan=True (the default) crashed with heap corruption at this scale
             t0 = time.perf_counter(); r = idx.search(Qv, sp); lat = (time.perf_counter() - t0) / Qv.shape[0]
             ids = r.ids.cpu().numpy() if hasattr(r.ids, "cpu") else np.asarray(r.ids)
             rec = recall_at_k(ids, gt); last_lat, last_rec = lat, rec

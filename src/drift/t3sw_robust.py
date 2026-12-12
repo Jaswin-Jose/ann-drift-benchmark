@@ -1,16 +1,18 @@
-"""ROBUSTNESS check for the A1-vs-R crossover (the load-bearing number).
+"""Robustness check for the per-query latency (pq) comparison of A1 (incremental re-centering)
+and R (full-recluster baseline) on the rotating window.
 
-The crossover lived entirely in a ~14% pq gap (R 0.90 vs A1 1.05 ms) that was (a) inside the HPC
-contention band, (b) single-seed, (c) contradicted by the robust metric (b_needed: A1=R=64). The
-stale-aware R@N*=5 run already collapsed it (pq_R 1.04 ~= pq_A1 1.05). This script nails it two ways:
+The pq gap between A1 and R is small. A single-seed measurement on a shared cluster can't
+separate it from noise caused by other jobs, and b_needed (which does not depend on machine
+load) shows no difference between the two. This script tests the gap in two ways:
 
-  1. MULTI-SEED: build C0/A1/R through the SW drift loop at seeds 0,1,2; record b_needed, pq (mean
+  1. Multiple seeds: build C0/A1/R through the SW drift loop at seeds 0,1,2; record b_needed, pq (mean
      per-ckpt latency at b_needed), regen per seed -> pq mean+-std and b_needed variance.
-  2. INTERLEAVED micro-bench: hold A1 and R (seed 0, final state) and ALTERNATE timed searches
+  2. Interleaved micro-benchmark: keep A1 and R (seed 0, final state) and alternate timed searches
      (A1,R,A1,R,... at b=64) so both see the same instantaneous server load -> matched-load paired
      pq comparison. Sequential per-arm timing drifts with load; interleaving removes that.
 
-LEADS with b_needed (contention-free, robust). Latency/TCO is the contention-sensitive layer.
+b_needed is the primary metric because it does not depend on machine load. Latency and TCO do,
+so they are secondary.
 """
 from __future__ import annotations
 import sys, os, json, time
@@ -111,7 +113,7 @@ def main():
         m = out["arms"][arm_name]
         print(f"  == {arm_name}: pq={m['pq_mean_s']*1e3:.3f}+-{m['pq_std_s']*1e3:.3f}ms  b_med~{m['b_med_mean']}  regen~{m['regen_mean_s']:.0f}s", flush=True)
 
-    # INTERLEAVED matched-load micro-bench: alternate A1,R searches at b=64 so both see same load
+    # Interleaved matched-load micro-benchmark: alternate A1,R searches at b=64 so both see same load
     print("\n[INTERLEAVE] A1 vs R, alternating timed searches at b=64 (matched instantaneous load)...", flush=True)
     A1, R = keep_for_interleave["A1"], keep_for_interleave["R"]
     A1.set_param((EF, 64)); R.set_param((EF, 64))

@@ -1,8 +1,11 @@
-"""Generate the three paper figures the manuscript needs, from FROZEN results JSON only (no compute):
-  1. fig_regime_map.png        — two-regime schematic (growth/turnover -> static OK; rotation -> degrade)
-  2. fig_t3sw_bneeded.png      — per-arm b_needed(checkpoint) on the rotating window (C0 64->112 vs A1/R flat)
-  3. fig_t3sw_interleave.png   — interleaved matched-load A1-vs-R bench (bars + paired Delta, fails 2sigma)
-All numbers read from results/t3sw_msturing.json (trajectories) and results/t3sw_robust.json (interleave).
+"""Generate three of the paper's figures from the saved result JSONs (no experiments are run):
+  1. fig_regime_map.png        : two-regime schematic (growth/turnover -> static OK; rotation -> degrade)
+  2. fig_t3sw_bneeded.png      : per-arm b_needed(checkpoint) on the rotating window (C0 rises 64->112;
+                                 A1 and the full-recluster baseline R stay flat)
+  3. fig_t3sw_interleave.png   : interleaved matched-load A1-vs-R benchmark (bars + paired difference;
+                                 the gap is within 2 sigma)
+All numbers are read from results/t3sw_msturing.json (trajectories) and results/t3sw_robust.json
+(interleaved benchmark).
 """
 import json
 import matplotlib; matplotlib.use("Agg")

@@ -1,21 +1,27 @@
-"""Gate-2 arms on the Step-0 harness (S6-S8: streaming + drift mechanism).
+"""Index variants ("arms") for the streaming / drift experiments.
 
-Five arms, all implementing the DriftIndex protocol so the driver treats them identically:
+The five main arms all implement the same DriftIndex interface (ingest, remove, maybe_maintain,
+set_param, search, maintenance_stats, index_bytes), so the driver treats them identically. A1, A2, C0, C1 and C3 are the arm
+labels used in the result files:
 
-  A1  PartitionedDriftIndex(leaf="hnsw", trigger="drift")        # path-A candidate (graph leaf)
-  A2  PartitionedDriftIndex(leaf="flat", trigger="drift")        # path-B candidate (flat leaf)
-  C3  PartitionedDriftIndex(leaf="hnsw", trigger="cardinality")  # leaf MATCHES A1 => A1-vs-C3
-                                                                  # isolates trigger-type (GTI-like)
-  C0  PartitionedDriftIndex(leaf="hnsw", trigger="none")         # decay floor
-  C1  MonolithicRebuildIndex                                     # flat HNSW + periodic GLOBAL rebuild
+  A1  PartitionedDriftIndex(leaf="hnsw", trigger="drift")        # HNSW leaves, drift-triggered
+  A2  PartitionedDriftIndex(leaf="flat", trigger="drift")        # flat (exact) leaves, drift-triggered
+  C3  PartitionedDriftIndex(leaf="hnsw", trigger="cardinality")  # same leaves as A1, so A1 vs C3
+                                                                  # isolates the trigger type (GTI-like)
+  C0  PartitionedDriftIndex(leaf="hnsw", trigger="none")         # no maintenance: lower bound
+  C1  MonolithicRebuildIndex                                     # flat HNSW + periodic global rebuild
+
+make_arm() also builds flat-leaf arms D (drift trigger), Q (query trigger) and N (none), and the
+full-recluster baseline R (see make_arm).
 
 Shared mechanics:
   * inserts -> route to nearest centroid, add to that leaf.
   * deletes -> tombstone (boolean over base ids); search filters tombstoned, leaf regen physically
     drops them (faiss HNSW has no delete -> tombstone is the standard approach).
   * maintenance (drift/cardinality): split over-full/drifted leaves via 2-means, merge under-full
-    into nearest leaf, REBUILD ONLY THE AFFECTED LEAF GRAPHS (not global). Per-region maintenance
-    spend is attributed via the workload RegionModel (for G2's "trigger never touched R_q").
+    into nearest leaf, and rebuild only the affected leaf graphs (not the whole index). Maintenance
+    time is attributed to regions via the workload RegionModel, so we can check whether the
+    trigger ever spent time on the query-hot region R_q.
   * search: route to top-b leaves, search each, filter tombstones, merge global top-k (lexsort).
 """
 from __future__ import annotations
@@ -55,10 +61,10 @@ class PartitionedDriftIndex:
         self.split_drift, self.split_cap_mult, self.merge_floor_mult = (
             split_drift, split_cap_mult, merge_floor_mult)
         self.query_split_mult = query_split_mult
-        self.recluster_every = max(1, int(recluster_every))   # R: full rebuild every Nth maintain
+        self.recluster_every = max(1, int(recluster_every))   # full-recluster trigger: rebuild every Nth maintain call
         self.threads = threads
         self.is_deleted = np.zeros(base.shape[0], bool)
-        self._nlist = nlist                       # target nlist (for full-recluster arm R)
+        self._nlist = nlist                       # target nlist (used by the full-recluster baseline)
         self.target_leaf = max(1, len(init_live_ids) // nlist)
         self._stats = {"splits": 0, "merges": 0, "leaves_rebuilt": 0, "vectors_moved": 0,
                        "regen_s": 0.0, "per_region_regen_s": {"R_d": 0.0, "R_q": 0.0, "rest": 0.0},
@@ -145,9 +151,10 @@ class PartitionedDriftIndex:
             self._stats["n_maintain_calls"] += 1
             return self._stats
         if self.trigger == "recluster":
-            # R: full partitioned recluster (rebuild-quality re-centering, same architecture) every
-            # `recluster_every` maintain calls -- the real H2 "global rebuild" reference. Between
-            # rebuilds the index is STALE (no-op), so measured per-query cost includes staleness.
+            # Full-recluster baseline: re-run k-means and rebuild every leaf (same partitioned
+            # architecture) every `recluster_every` maintain calls. This is the global-rebuild
+            # reference for A1. Between rebuilds nothing is done, so the index goes stale and the
+            # measured per-query cost includes that staleness.
             self._stats["n_maintain_calls"] += 1
             if self._stats["n_maintain_calls"] % self.recluster_every != 0:
                 return self._stats                            # stale between rebuilds (measured)
@@ -203,9 +210,9 @@ class PartitionedDriftIndex:
                 self._stats["splits"] += 1; self._stats["leaves_rebuilt"] += 2
                 self._stats["vectors_moved"] += int(live.size); self._stats["regen_s"] += dt
                 self._stats["per_region_regen_s"][self._region_of_centroid(lf.centroid)] += dt
-            # NB: non-triggered leaves are intentionally LEFT ALONE (affected-leaf-only regen —
-            # the cost-advantage thesis). Their tombstones are filtered at search and dropped
-            # only when the leaf eventually splits/merges.
+            # Leaves that did not trigger are left alone on purpose: only affected leaves are
+            # rebuilt, which is where the cost saving comes from. Their tombstones are filtered
+            # at search time and dropped only when the leaf later splits or merges.
 
         # merges: under-full surviving leaves fold into nearest surviving centroid
         survivors = [lf for lf in self.leaves if lf.index is not None] + new_leaves
@@ -264,7 +271,7 @@ class PartitionedDriftIndex:
                 p = qrows.size
                 fq.append(np.repeat(qrows, kf)); fd.append(np.full(p * kf, np.inf, np.float32))
                 fi.append(np.full(p * kf, -1, np.int64)); continue
-            lf.access += float(qrows.size)          # query-access (CrackIVF/Q trigger signal)
+            lf.access += float(qrows.size)          # query-access count (signal for the CrackIVF-style query trigger)
             kk = min(kf, lf.ids.size)
             D, I = lf.index.search(np.ascontiguousarray(queries[qrows]), kk)
             G = np.where(I >= 0, lf.ids[np.clip(I, 0, lf.ids.size - 1)], -1).astype(np.int64)
@@ -291,7 +298,7 @@ class PartitionedDriftIndex:
 
 
 class MonolithicRebuildIndex:
-    """C1: one flat HNSW over all live vectors; periodic GLOBAL rebuild every `rebuild_every`
+    """Arm C1: one flat HNSW over all live vectors, with a global rebuild every `rebuild_every`
     updates (drops tombstones). Inserts add to the graph; deletes tombstone + filter at search."""
     name = "C1"
 
@@ -365,11 +372,12 @@ def make_arm(name, base, init_live_ids, regions=None, nlist=1000, b=8, ef=64,
              rebuild_every=None, threads=32, index_seed=0, c1_M=16, leaf_M=16, recluster_every=1):
     cfg = {"A1": ("hnsw", "drift"), "A2": ("flat", "drift"),
            "C3": ("hnsw", "cardinality"), "C0": ("hnsw", "none"),
-           # G2-experiment-one arms (flat partitions per spec §4): D=data-trigger (≡A2),
-           # Q=query-trigger (CrackIVF-style), N=no maintenance.
+           # Flat-leaf arms for comparing trigger types: D = data-drift trigger (same as A2),
+           # Q = query trigger (CrackIVF-style), N = no maintenance.
            "D": ("flat", "drift"), "Q": ("flat", "query"), "N": ("flat", "none"),
-           # R: full partitioned recluster each checkpoint (HNSW leaves) = rebuild-quality
-           # re-centering in the same architecture; the real H2 "global rebuild" reference for A1.
+           # R = full-recluster baseline: re-run k-means and rebuild all HNSW leaves every
+           # `recluster_every` maintain calls (one call per checkpoint). Same architecture as A1, rebuilt from scratch, so it is
+           # the global-rebuild reference for A1.
            "R": ("hnsw", "recluster")}
     if name == "C1":   # accumulate-no-rebuild when rebuild_every=None (the staleness-curve mode)
         return MonolithicRebuildIndex(base, init_live_ids, M=c1_M, ef=ef,

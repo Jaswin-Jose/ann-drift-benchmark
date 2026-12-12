@@ -1,10 +1,10 @@
-"""State-keyed exact ground truth for the drift harness (Step 0; refinement 2).
+"""State-keyed exact ground truth for the drift experiments.
 
 GT at a checkpoint = exact top-k (IndexFlatL2) of ALL test queries vs the LIVE base subset at
 that checkpoint, returned as **base-index** neighbor ids. It depends only on the live-set
 trajectory => keyed by (dataset, workload.state_key, checkpoint). It is therefore SHARED across:
 every arm, every seed, and every rho/query-schedule (those change query weighting, not the live
-set). Cached to disk; computed once per state. This is the dominant compute lever.
+set). Cached to disk and computed once per state, which saves most of the compute.
 """
 from __future__ import annotations
 import os

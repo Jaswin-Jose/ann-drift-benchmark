@@ -1,19 +1,20 @@
-"""Matched-recall re-run (fixes the fixed-b/nlist-growth confound).
+"""Compare drift arms at matched recall instead of at a fixed probe budget b.
 
-The fixed-b stress/G2 numbers were confounded: maintenance splits => nlist grows => at fixed b,
-coverage b/nlist shrinks => recall drops MECHANICALLY (same error class as C1@M=16, aimed at our
-own method). Fix: give every arm a recall-TARGETED adaptive probe budget (Quake-style: pick b per
-checkpoint to hit the recall floor), then compare PER-REGION COST at matched recall.
+Comparing arms at a fixed b is confounded: maintenance splits leaves, so nlist grows, so at fixed b
+the covered fraction b/nlist shrinks and recall drops for purely mechanical reasons. Instead, every
+arm gets a recall-targeted probe budget (as in Quake: pick b per checkpoint to reach the recall
+floor), and we compare the per-region cost at matched recall.
 
 Per checkpoint, per arm: sweep b over B_GRID; for each region {R_d, R_q, global} record the
 MIN b reaching the floor (b_needed = cost to hold that region at matched recall) and the search
 latency there. Aggregate the median over the trace.
 
-Reads:
-  stress (A1 vs C0, hnsw leaves): cost to hold R_d at floor. A1<C0 => maintenance HELPS (cheaper);
-    ~= => neutral; A1>C0 => costs more (fragmentation). (No longer a recall comparison at fixed b.)
-  G2 (D=A2 / Q / N, flat leaves): D read on b_needed[R_d] (keep R_d cheap as data grows);
-    Q read on latency[R_q] at matched recall (CrackIVF payoff is R_q speed, not recall).
+How to read the output:
+  A1 vs C0 (HNSW leaves): cost to hold R_d at the floor. A1 < C0 => maintenance helps (cheaper);
+    about equal => neutral; A1 > C0 => maintenance costs more (fragmentation).
+  Trigger comparison (D (same as A2) / Q / N, flat leaves): read D on b_needed[R_d] (keeping R_d
+    cheap as data grows) and Q on latency[R_q] at matched recall (a CrackIVF-style query trigger
+    should make R_q faster, not more accurate).
 """
 import sys, os, json, time, argparse
 import numpy as np, yaml
@@ -70,7 +71,7 @@ for arm_name in args.arms.split(","):
         if arm_name == "Q":                       # drive query-trigger with the R_q-hot stream
             qb, _ = wl.query_batch(i); arm.set_param((EF, 8)); arm.search(np.ascontiguousarray(ds.queries[qb]), 10)
         arm.maybe_maintain()
-        gt_sub = GT[i][sub]                        # FIX: align GT rows with the subsampled queries
+        gt_sub = GT[i][sub]                        # align GT rows with the subsampled queries
         mb = min_b_per_region(arm, gt_sub)
         per_ck.append({"turnover": frac, "nlist": len(getattr(arm, "leaves", [1])),
                        **{reg: mb[reg] for reg in REGIONS}})

@@ -1,10 +1,10 @@
-"""Per-region metrics + TCO accumulators for the drift harness (Step 0).
+"""Per-region metrics + TCO accumulators for the drift experiments.
 
-Recall is broken out per region {R_d, R_q, rest} + global (G2 lives on the per-region split).
-TCO (refinement 3) integrates maintenance cost + query-tax-weighted query time over the turnover
-sweep, for comparison vs C1 (periodic global rebuild) at its best rebuild interval, AS A FUNCTION
-OF update_rate (the G6 break-even axis). Turnover (position) and update_rate (velocity) are kept
-as separate axes throughout.
+Recall is reported per region {R_d, R_q, rest} and globally; the per-region split shows where
+drift hurts. TCO integrates maintenance cost + query-tax-weighted query time over the turnover
+sweep, for comparison against C1 (periodic global rebuild) at its best rebuild interval, as a
+function of update_rate (the axis on which the break-even point is read). Turnover (position)
+and update_rate (velocity) are kept as separate axes throughout.
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
@@ -60,7 +60,7 @@ def best_c1_tco(rebuild_cost_s: float, per_query_time_s: float, total_queries: i
                 total_updates: int, rebuild_intervals: list[int]) -> dict:
     """C1 = flat HNSW + periodic global rebuild. For each candidate rebuild interval N (updates
     between rebuilds), TCO = (#rebuilds)*rebuild_cost + total_queries*per_query_time. Return the
-    interval N* minimizing TCO (the bar A/B must beat). (Recall-floor feasibility of each N is
+    interval N* minimizing TCO (the cost the partitioned arms have to beat). (Recall-floor feasibility of each N is
     checked separately by the caller against measured recall decay.)"""
     best = None
     for N in rebuild_intervals:

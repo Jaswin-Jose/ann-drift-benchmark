@@ -1,8 +1,8 @@
-"""Baseline index wrappers (S1): flat HNSW + IVF-PQ + IVFFlat, all FAISS, L2 metric.
+"""Baseline index wrappers: flat HNSW + IVF-PQ + IVFFlat, all FAISS, L2 metric.
 
 Each wrapper exposes a uniform interface:
   build(base) -> self ; set_param(p) ; search(queries, k) -> ids
-plus build_time_s and an index-bytes accessor, so the harness treats them identically.
+plus build_time_s and an index-bytes accessor, so the evaluation code treats them identically.
 """
 from __future__ import annotations
 import time
@@ -15,7 +15,7 @@ def set_faiss_threads(n: int):
 
 
 class FlatL2:
-    """Exact brute-force L2 — used for the harness exactness check (recall@10 must == 1)."""
+    """Exact brute-force L2. Used to check the evaluation code: its recall@10 must be 1."""
     name = "flat_l2"
 
     def __init__(self):
@@ -39,7 +39,7 @@ class FlatL2:
 
 
 class HNSW:
-    """Flat HNSW — FAISS IndexHNSWFlat. Sweep `ef` (efSearch) to trace the frontier."""
+    """Flat HNSW (FAISS IndexHNSWFlat). Sweep `ef` (efSearch) to trace the frontier."""
     name = "hnsw"
 
     def __init__(self, M=16, efConstruction=500):
@@ -67,7 +67,7 @@ class HNSW:
 
 
 class IVFPQ:
-    """IVF-PQ — FAISS IndexIVFPQ. Sweep `nprobe`."""
+    """IVF-PQ (FAISS IndexIVFPQ). Sweep `nprobe`."""
     name = "ivfpq"
 
     def __init__(self, nlist=1024, m=16, nbits=8):
@@ -105,7 +105,7 @@ class IVFPQ:
 
 
 class IVFFlat:
-    """IVFFlat (no PQ) — isolates IVF routing quality; recall@10 -> ~1.0 as nprobe->nlist."""
+    """IVFFlat (no PQ). Isolates IVF routing quality; recall@10 -> ~1.0 as nprobe->nlist."""
     name = "ivfflat"
 
     def __init__(self, nlist=1024):

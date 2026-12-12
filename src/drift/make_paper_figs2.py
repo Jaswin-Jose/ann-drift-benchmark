@@ -1,7 +1,10 @@
-"""Second batch of paper figures, from FROZEN results JSON only (no compute):
-  4. fig_t3sw_tco.png    — G6 break-even: TCO vs update_rate on the rotating window (C0/A1/R)
-  5. fig_synth_tco.png   — synthetic TCO vs update_rate with 5-seed error bars (gate2: C0/A1/C3/A2/C1)
-  6. fig_lever_region.png— per-region lever: R_d b_needed(turnover) C0 vs A1 vs C3 (+ R_q flat), SIFT
+"""Remaining paper figures, from the saved result JSONs (no experiments are run):
+  4. fig_t3sw_tco.png     : TCO vs update_rate on the rotating window (C0 / A1 / full-recluster
+                            baseline R), showing where the costs break even
+  5. fig_synth_tco.png    : synthetic-drift TCO vs update_rate with 5-seed error bars
+                            (C0/A1/C3/A2/C1, from gate2_summary.json)
+  6. fig_lever_region.png : per-region effect of maintenance on SIFT1M: R_d b_needed(turnover)
+                            for C0 vs A1 vs C3 (R_q shown for reference, flat)
 Sources: results/t3sw_msturing.json, results/gate2_summary.json, results/matched_rerun_sift1m.json
 """
 import json
@@ -14,7 +17,7 @@ mst = json.load(open(f"{OUT}/t3sw_msturing.json"))
 g2 = json.load(open(f"{OUT}/gate2_summary.json"))
 mr = json.load(open(f"{OUT}/matched_rerun_sift1m.json"))
 
-# ---------- Fig 4: G6 break-even (rotating window TCO vs update_rate) ----------
+# ---------- Fig 4: TCO break-even (rotating window TCO vs update_rate) ----------
 ur = [0.0625, 0.25, 1.0, 4.0, 16.0]
 fig, ax = plt.subplots(figsize=(6.0, 4.0))
 sty = {"C0": ("#dc2626", "o-", "C0 static"),
@@ -58,7 +61,7 @@ reg_sty = {"C0": ("#dc2626", "C0 static"), "A1": ("#2563eb", "A1 drift split/mer
 for a, (c, lab) in reg_sty.items():
     rd = [t["R_d"]["b_needed"] for t in mr[a]["trajectory"]]
     ax.plot(to, rd, "o-", color=c, lw=2, label=f"{lab}  (R_d, drifted)")
-# R_q reference (stable region) — flat for all; plot C0's as representative
+# R_q reference (stable region): flat for all arms, so plot C0's as representative
 rq = [t["R_q"]["b_needed"] for t in mr["C0"]["trajectory"]]
 ax.plot(to, rq, "k:", lw=1.5, alpha=0.7, label="R_q stable region (all arms)")
 ax.set_xlabel("turnover fraction"); ax.set_ylabel("matched-recall b_needed (per region)")

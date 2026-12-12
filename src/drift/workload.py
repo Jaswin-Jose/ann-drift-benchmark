@@ -1,29 +1,29 @@
-"""Unified drift+query workload generator (Step 0).
+"""Unified drift+query workload generator.
 
-TWO INDEPENDENT AXES (OPEN-6 reconciliation — kept explicit):
-  * turnover    = cumulative fraction of the live set replaced (the 5%->100% sweep / G3 axis).
+Two independent axes, kept separate throughout:
+  * turnover    = cumulative fraction of the live set replaced (swept from 5% to 100%).
                   Position along the stream. Drives the live-set trajectory and thus GT.
   * update_rate = churn velocity = #updates per unit query volume. Sets how stale the index
                   gets between checkpoints and how often a periodic-rebuild baseline (C1) must
                   rebuild. Here it maps to queries_per_checkpoint = inserts_per_ckpt / update_rate.
   These are orthogonal: turnover is "how far through the cycling we are"; update_rate is "how
-  fast churn arrives relative to queries". The TCO-vs-C1 break-even (G6) sweeps update_rate.
+  fast churn arrives relative to queries". The TCO break-even against C1 is read along update_rate.
 
 DATA STREAM (data-drift axis): sliding FIFO window of `live_size` vectors over the dataset base.
   R_d vectors are HELD OUT of the initial live set (R_d "starts sparse") and injected over the
   trace so R_d mass grows ~linearly; the remaining insert budget is filled from a held-out churn
   pool; the oldest live vector is deleted per insert. The live-id set at checkpoint i is an O(1)
   slice of a precomputed id sequence S: live(i) = S[C_i : C_i + live_size].
-  (With only 1M total vectors, live_size<=n_base/2 is required to sustain up to 100% turnover —
-  see WorkloadConfig.live_size and the validation feasibility note.)
+  (With only 1M total vectors, live_size<=n_base/2 is required to sustain up to 100% turnover;
+  see WorkloadConfig.live_frac.)
 
 QUERY STREAM (query-drift axis, decoupled from inserts): real test queries partitioned by region
-  (OPEN-2: resample-WITH-REPLACEMENT when a region's distinct pool is exhausted — a hot region is
-  repeated queries; we do NOT synthesize). Query mass into the hot region rises over the trace.
+  (we resample with replacement when a region's distinct pool is exhausted, so a hot region
+  gets repeated queries; we do not synthesize new ones). Query mass into the hot region rises over the trace.
   rho mixes the hot region between R_q (rho=0, decoupled) and R_d (rho=1, queries follow data=null).
 
 GT NOTE: ground truth is computed for ALL test queries vs the live set at each checkpoint, so it
-  depends only on (dataset, data-stream config, checkpoint) — NOT on rho or the query schedule.
+  depends only on (dataset, data-stream config, checkpoint), not on rho or the query schedule.
   The query schedule only *weights* which precomputed GT rows are scored => GT is shared across
   all rho values, all query schedules, all arms, and all seeds. (See groundtruth.py.)
 """
@@ -33,16 +33,16 @@ import hashlib, json
 import numpy as np
 from regions import RegionModel, fit_regions
 
-# update_rate = churn velocity in **updates per query** (float). Gate-2 sweeps it ANALYTICALLY in
-# the aggregator (it scales query volume only, not the live set or recall), so the G6 break-even
-# curve is composed from ONE run per arm. Grid includes query-heavy points (<1) so the crossover
+# update_rate = churn velocity in **updates per query** (float). The aggregator sweeps it
+# analytically (it scales query volume only, not the live set or recall), so the TCO break-even
+# curve is computed from one run per arm. Grid includes query-heavy points (<1) so the crossover
 # (where periodic rebuild amortizes and can win) is *observed*, not assumed.
 
 
 @dataclass
 class WorkloadConfig:
     dataset: str = "sift1m"
-    trace: str = "data_drift"          # data_drift (T1) | query_drift (T2) | real (T3, later)
+    trace: str = "data_drift"          # data_drift (T1) | query_drift (T2) | real (T3: see run_t3_sw.py)
     nlist: int = 1000
     rd_mass: float = 0.05
     rq_mass: float = 0.05
@@ -51,7 +51,7 @@ class WorkloadConfig:
     live_frac: float = 0.45            # live_size = live_frac * n_base (<=0.5 for 100% turnover)
     turnover_max: float = 1.0
     n_checkpoints: int = 20            # every 5% turnover
-    update_rate: float = 4.0           # churn velocity (updates/query); G2 query-volume only
+    update_rate: float = 4.0           # churn velocity (updates/query); only sets query volume
     query_hot_baseline: float = 0.10   # initial query mass into the hot region
     query_hot_peak: float = 0.60       # final query mass into the hot region
     max_query_batch: int = 4000        # cap on per-checkpoint query *volume* (for tractability)
@@ -119,7 +119,7 @@ class Workload:
 
     def state_key(self) -> str:
         """Content-based key for GT: hashes the ACTUAL live-id sequence S + region labels, not
-        just the config — so the GT cache can never collide if regions/stream differ (e.g. from
+        just the config, so the GT cache can never collide if regions/stream differ (e.g. from
         k-means float-nondeterminism). rho / query-schedule are NOT in S => GT is shared across
         them. Persisting regions (region_cache) makes this stable across runs/arms/seeds."""
         h = hashlib.sha1()
@@ -175,7 +175,7 @@ class Workload:
         """Return (test_indices_with_repeats, region_codes) for checkpoint i.
 
         Hot-region query mass rises over the trace; rho mixes the hot region between R_q (rho=0)
-        and R_d (rho=1). Resample WITH REPLACEMENT within a region (OPEN-2)."""
+        and R_d (rho=1). Resamples with replacement within a region."""
         cfg = self.cfg
         rng = np.random.default_rng((cfg.seed << 8) ^ i)         # per-checkpoint determinism
         t = (i + 1) / cfg.n_checkpoints

@@ -1,11 +1,12 @@
-"""Gate-2 turnover/TCO driver for ONE (dataset, index_seed). sep=far, rho=0 (data-drift).
+"""Synthetic-drift turnover/TCO driver for one (dataset, index_seed). sep=far, rho=0 (data drift).
 
 Per checkpoint: apply the stream delta (ingest inserts, tombstone deletes), run the arm's
-maintenance policy, then search the FULL test set and score recall@10 GLOBAL + PER-REGION vs the
-shared exact GT; record per-query search time + cumulative + per-region maintenance cost.
-C1 runs in ACCUMULATE-NO-REBUILD mode -> its recall-vs-staleness curve (+ initial build = the
-rebuild-cost sample) feeds the aggregator's recall-feasible N* selection (Fix 1). update_rate is
-NOT exercised here; the aggregator composes TCO over the update_rate grid analytically (Fix 2).
+maintenance policy, then search the full test set and score recall@10 globally and per region
+against the shared exact GT; record per-query search time and cumulative + per-region
+maintenance cost. C1 is never rebuilt here: its recall-vs-staleness curve (plus the initial
+build time, used as the rebuild cost) lets gate2_aggregate.py choose the largest rebuild interval
+N* that still holds the recall floor. update_rate is not varied here; gate2_aggregate.py
+computes TCO over the update_rate grid analytically.
 
 Modes:
   --precompute-gt   fit+persist regions, build workload, compute+cache all-checkpoint GT, exit.
@@ -24,8 +25,9 @@ from dmetrics import per_region_recall
 from arms import make_arm, _faiss_threads
 
 ARMS = ["A1", "A2", "C3", "C0", "C1"]
-# (ef, b) matched search budget per dataset — calibrated at index_nlist so recall holds >=floor
-# with R_d headroom (SIFT R_d~0.974, GIST R_d~0.961) => drift decay is measurable, not pre-clipped.
+# (ef, b) search budget per dataset, calibrated at index_nlist so recall starts above the floor
+# with headroom in R_d (SIFT R_d~0.974, GIST R_d~0.961). This way recall decay from drift is
+# visible and not already cut off at the start.
 OPPOINT = {"sift1m": (64, 16), "gist1m": (128, 32)}
 
 
@@ -42,7 +44,7 @@ def build_workload(cfg, name, threads):
         rm = load_regions(rp)
     else:
         os.makedirs("results/regions_cache", exist_ok=True)
-        # reuse any earlier persisted centroids for this dataset to skip k-means
+        # reuse centroids already saved for this dataset (any region config) to skip k-means
         import glob
         cands = glob.glob(f"results/regions_cache/{name}_*.npz")
         cents = load_regions(cands[0]).centroids if cands else None

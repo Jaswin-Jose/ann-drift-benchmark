@@ -1,4 +1,4 @@
-"""Measurement: recall@k, QPS (single- and multi-thread), and memory (S0).
+"""Measurement: recall@k, QPS (single- and multi-thread), and memory.
 
 Recall@k uses set-intersection of returned top-k IDs with exact GT top-k:
     recall@k = mean_q |returned_topk(q) ∩ gt_topk(q)| / k

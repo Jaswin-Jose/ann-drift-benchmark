@@ -1,5 +1,5 @@
 """v2 graph baseline: a monolithic HNSW under the same sliding-window stream, evaluated with a
-proper matched-recall sweep over efSearch (the original paper pinned ef=64 for this arm).
+matched-recall sweep over efSearch (efSearch is chosen per state to reach the recall target).
 
 Two variants
   tomb     one graph, inserts appended, deletes handled by an id filter (tombstones), no rebuild

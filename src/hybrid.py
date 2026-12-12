@@ -1,12 +1,12 @@
-"""Static hybrid index (S2-S4): k-means router + per-leaf HNSW graphs.
+"""Static hybrid index: k-means router + per-leaf HNSW graphs.
 
-S2  Routing tree  — data-adaptive k-means partition (NOT axis-aligned; Card 12 / R4).
+Routing tree      : data-adaptive k-means partition (not axis-aligned).
                     A single-level k-means quantizer with nlist = ceil(n_base/leaf_size)
                     centroids; routing = exact top-b centroid search (FAISS IndexFlatL2).
-S3  Per-leaf HNSW — each base vector is hard-assigned to its nearest centroid; every
+Per-leaf HNSW     : each base vector is hard-assigned to its nearest centroid; every
                     non-empty leaf gets its own IndexHNSWFlat. Leaves built in parallel
                     (ELPIS approach) via a thread pool with FAISS OMP pinned to 1.
-S4  Query path    — route each query to its top-b leaves; batch-search each leaf's graph
+Query path        : route each query to its top-b leaves; batch-search each leaf's graph
                     (efSearch=ef) for k candidates; merge the b*k candidates per query and
                     keep the global top-k by true L2 distance.
 
@@ -45,7 +45,7 @@ class Hybrid:
         self.build_leaves_s = 0.0
         self.d = None
 
-    # ---------- S2: routing tree ----------
+    # ---------- routing tree ----------
     def _train_router(self, base, build_threads):
         faiss.omp_set_num_threads(build_threads)
         d = base.shape[1]
@@ -66,7 +66,7 @@ class Hybrid:
         router.add(np.ascontiguousarray(centroids, dtype=np.float32))
         self.router = router
 
-    # ---------- S3: assign + per-leaf HNSW ----------
+    # ---------- assign + per-leaf HNSW ----------
     def _assign(self, base, build_threads):
         faiss.omp_set_num_threads(build_threads)
         _, assign = self.router.search(base, 1)   # nearest centroid per base vector
@@ -112,7 +112,7 @@ class Hybrid:
                            "leaf_empty": int((sizes == 0).sum())}
         return self
 
-    # ---------- S4: query path ----------
+    # ---------- query path ----------
     def set_param(self, param):
         # param = (ef, b)
         ef, b = param

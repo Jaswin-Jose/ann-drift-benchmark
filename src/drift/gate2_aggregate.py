@@ -1,6 +1,11 @@
-"""Gate-2 aggregator: recall-stability, recall-feasible C1 N*, analytic TCO-vs-update_rate (G6),
-the A1-vs-A2 (§4.2) path decision, the A1-vs-C3 trigger PREVIEW (§4.3, verdict on T3), the
-R_d-regen-fired check, and the §4 pre-registered thresholds -> Gate-2 verdict + plots.
+"""Aggregate the synthetic-drift runs (results/drift_<dataset>_seed*.json) across seeds.
+
+Computes recall stability per arm, the largest C1 rebuild interval N* that still holds the
+recall floor, analytic TCO as a function of update_rate, the A1-vs-A2 comparison (HNSW vs flat
+leaves), a preliminary A1-vs-C3 trigger comparison (the main trigger comparison is on the
+MS-Turing T3 trace), and whether maintenance ever fired in the drift region R_d. Writes
+results/gate2_summary.json and the drift_recall_*.png / drift_tco_*.png plots. ("gate2" in the
+file names is just the label of this analysis stage.)
 """
 from __future__ import annotations
 import sys, os, json, glob, argparse
@@ -20,7 +25,7 @@ def load(ds, results):
 
 
 def c1_nstar(c1_arm, total_updates, floor):
-    """Fix 1: pick largest rebuild interval N whose BETWEEN-REBUILD recall (= accumulate-curve
+    """Pick the largest rebuild interval N whose between-rebuild recall (= accumulate-curve
     recall at staleness N) stays >= floor. Returns (N*_updates, n_rebuilds, recall_at_Nstar)."""
     tr = c1_arm["trajectory"]
     stale = np.array([t["cum_updates"] for t in tr], float)
@@ -99,14 +104,14 @@ def main():
                 dssum["Rd_regen_fired"][a] = {"rd_cum_regen_s_mean": float(rd_regen.mean()),
                                               "fired": bool(rd_regen.mean() > 0)}
 
-        # C1 recall-feasible N* (Fix 1), per seed then mean
+        # C1 recall-feasible N*, per seed then mean
         nstars = [c1_nstar(seeds[s]["arms"]["C1"], total_updates, floor) for s in sid]
         dssum["C1_Nstar"] = {"frac_mean": float(np.mean([n["frac"] for n in nstars])),
                              "n_rebuilds_mean": float(np.mean([n["n_rebuilds"] for n in nstars])),
                              "recall_at_N_mean": float(np.mean([n["recall_at_N"] for n in nstars])),
                              "infeasible_any": any(n.get("infeasible_floor") for n in nstars)}
 
-        # TCO curves (mean across seeds), analytic over update_rate grid (Fix 2)
+        # TCO curves (mean across seeds), analytic over the update_rate grid
         tco = {a: {u: [] for u in urates} for a in ARMS}
         for s in sid:
             ns = c1_nstar(seeds[s]["arms"]["C1"], total_updates, floor)
@@ -119,7 +124,7 @@ def main():
                                                      "std": float(np.std(tco[a][u]))}
                                            for u in urates} for a in ARMS}
 
-        # A1-vs-A2 (§4.2 path decision) + A1-vs-C3 (§4.3 PREVIEW)
+        # A1 vs A2 (HNSW vs flat leaves) + A1 vs C3 (preliminary trigger comparison)
         def at(a, u):
             return np.array(tco[a][u])
         a1a2 = {}

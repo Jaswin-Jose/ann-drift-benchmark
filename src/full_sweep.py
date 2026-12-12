@@ -1,4 +1,4 @@
-"""Full Pareto sweep (S5) for ONE (dataset, seed) — designed to run seeds in parallel.
+"""Full Pareto sweep for one (dataset, seed). Seeds can be run in parallel as separate processes.
 
 Per seed, builds flat HNSW (permuted insertion order), IVF-PQ (seeded training subsample),
 and the hybrid at each leaf_size (kmeans seed = seed), then sweeps each method's params and
